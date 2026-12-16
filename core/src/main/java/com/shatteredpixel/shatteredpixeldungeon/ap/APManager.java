@@ -33,6 +33,11 @@ import com.watabou.utils.Reflection;
 
 public class APManager {
 
+    public static final int MAX_ENEMIES = 25;
+    public static final int MAX_FLOORS = 25;
+    private static final HashMap<String, Integer> LOOT_LOCATIONS = new HashMap<>();
+    private static final HashMap<String, Integer> SHOP_LOCATIONS = new HashMap<>();
+
     private static final EnumSet<APLocation> completedChecks = EnumSet.noneOf(APLocation.class);
     public static int checksCount = 0;
     public static int totalChecks;
@@ -100,6 +105,14 @@ public class APManager {
                 shopLocations.get(region).add(region.startApid + i);
             }
             Collections.shuffle(shopLocations.get(region));
+
+            Matcher matcher = Pattern.compile("_(.+)").matcher(region.name());
+            if (matcher.find()) {
+                String area = matcher.group(1);
+                if (!SHOP_LOCATIONS.containsKey(area)) {
+                    SHOP_LOCATIONS.put(area, total);
+                }
+            }
         }
 
         lootLocations.clear();
@@ -111,6 +124,14 @@ public class APManager {
                 lootLocations.get(region).add(region.startApid + i);
             }
             Collections.shuffle(lootLocations.get(region));
+
+            Matcher matcher = Pattern.compile("_(.+)").matcher(region.name());
+            if (matcher.find()) {
+                String area = matcher.group(1);
+                if (!LOOT_LOCATIONS.containsKey(area)) {
+                    LOOT_LOCATIONS.put(area, total);
+                }
+            }
         }
 
         kills.clear();
@@ -420,19 +441,19 @@ public class APManager {
     }
 
     public static String getKills(HeroClass hero) {
-        return kills.get(hero).toString();
+        return kills.get(hero).toString()+"/"+MAX_ENEMIES;
     }
 
     public static String getClears(HeroClass hero) {
-        return levelClears.get(hero).toString();
+        return levelClears.get(hero).toString()+"/"+MAX_FLOORS;
     }
 
     public static String getRegionLootStat(HeroClass hero, String region) {
-        return regionLoot.get(hero).get(region).toString();
+        return regionLoot.get(hero).get(region).toString()+"/"+LOOT_LOCATIONS.get(region);
     }
 
     public static String getRegionShopStat(HeroClass hero, String region) {
-        return regionShops.get(hero).get(region).toString();
+        return regionShops.get(hero).get(region).toString()+"/"+SHOP_LOCATIONS.get(region);
     }
 
     private static final String RECEIVED_ITEM_NAMES = "received_items_names";

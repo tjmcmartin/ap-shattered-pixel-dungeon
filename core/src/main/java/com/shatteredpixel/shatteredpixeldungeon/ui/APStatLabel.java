@@ -52,7 +52,7 @@ public class APStatLabel extends Component {
         layout();
     }
 
-    public void setText(HeroClass hero, String txt) {
+    public void setText(String txt) {
         text.text(txt);
         layout();
     }

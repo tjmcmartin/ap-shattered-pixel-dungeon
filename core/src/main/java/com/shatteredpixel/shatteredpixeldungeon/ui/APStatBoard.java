@@ -69,8 +69,8 @@ public class APStatBoard extends Component {
     }
 
     public void setStats(HeroClass hero) {
-        levelClears.setText(hero, APManager.getClears(hero));
-        firstKills.setText(hero, APManager.getKills(hero));
+        levelClears.setText(APManager.getClears(hero));
+        firstKills.setText(APManager.getKills(hero));
         sewersStats.setStats(hero);
         prisonStats.setStats(hero);
         cavesStats.setStats(hero);

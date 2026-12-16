@@ -53,8 +53,8 @@ public class APRegionStatLabel extends Component {
     }
 
     public void setStats(HeroClass hero) {
-        apLootItems.setText(hero, APManager.getRegionLootStat(hero, region.toUpperCase()));
-        apShopItems.setText(hero, APManager.getRegionShopStat(hero, region.toUpperCase()));
+        apLootItems.setText(APManager.getRegionLootStat(hero, region.toUpperCase()));
+        apShopItems.setText(APManager.getRegionShopStat(hero, region.toUpperCase()));
         layout();
     }
 }
