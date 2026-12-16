@@ -236,10 +236,13 @@ public class APManager {
                     switch (item.id) {
                         case 0:
                             max_weapon_tier++;
+                            break;
                         case 1:
                             max_armor_tier++;
+                            break;
                         case 2:
                             max_missile_tier++;
+                            break;
                     }
                     break;
                 case EQUIPMENT:
@@ -384,13 +387,13 @@ public class APManager {
             case MAGE:
                 return mage_max_level;
             case ROGUE:
-                return rogue_max_level++;
+                return rogue_max_level;
             case HUNTRESS:
-                return huntress_max_level++;
+                return huntress_max_level;
             case DUELIST:
-                return duelist_max_level++;
+                return duelist_max_level;
             case CLERIC:
-                return cleric_max_level++;
+                return cleric_max_level;
             default:
                 return 30;
         }
