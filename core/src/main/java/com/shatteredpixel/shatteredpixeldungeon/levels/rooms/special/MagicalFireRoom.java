@@ -60,6 +60,8 @@ public class MagicalFireRoom extends SpecialRoom {
 	@Override
 	public void paint(Level level) {
 
+		apItem = false;
+
 		Painter.fill( level, this, Terrain.WALL );
 		Painter.fill( level, this, 1, Terrain.EMPTY );
 

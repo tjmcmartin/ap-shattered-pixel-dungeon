@@ -47,6 +47,8 @@ public class PitRoom extends SpecialRoom {
 	public int maxHeight() { return 9; }
 
 	public void paint( Level level ) {
+
+		apItem = false;
 		
 		Painter.fill( level, this, Terrain.WALL );
 		Painter.fill( level, this, 1, Terrain.EMPTY );

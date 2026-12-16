@@ -38,6 +38,8 @@ import com.watabou.utils.Random;
 public class StorageRoom extends SpecialRoom {
 
 	public void paint( Level level ) {
+
+		apItem = false;
 		
 		Painter.fill( level, this, Terrain.WALL );
 		Painter.fill( level, this, 1, Terrain.EMPTY_SP );
