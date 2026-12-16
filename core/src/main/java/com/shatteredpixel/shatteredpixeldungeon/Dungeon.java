@@ -43,6 +43,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Blacksmith;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Ghost;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Imp;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Wandmaker;
+import com.shatteredpixel.shatteredpixeldungeon.ap.APManager;
 import com.shatteredpixel.shatteredpixeldungeon.items.Amulet;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
@@ -593,7 +594,7 @@ public class Dungeon {
 	public static boolean apLootItemNeeded() {
 		//3 items each floor set
 		int apItemLeftThisSet = 3 - (LimitedDrops.AP_LOOT_ITEM.count - (depth / 5));
-		if (apItemLeftThisSet <= 0) return false;
+		if (apItemLeftThisSet <= 0 || APManager.noLootLocations(depth)) return false;
 
 		int floorThisSet = (depth % 5);
 		return Random.Int(5 - floorThisSet) < apItemLeftThisSet;

@@ -2254,6 +2254,8 @@ public class Hero extends Char {
 			}
 		}
 
+		APManager.onDeath();
+
 		Game.runOnRenderThread(new Callback() {
 			@Override
 			public void call() {

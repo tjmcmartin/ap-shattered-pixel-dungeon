@@ -18,6 +18,8 @@ public class APLootItem extends Item {
     }
 
     private APLocation location;
+    private boolean forShop;
+    private int depth = -1;
 
     public APLootItem() {
 
@@ -28,6 +30,8 @@ public class APLootItem extends Item {
     public APLootItem(int depth, boolean forShop) {
         if (forShop) location = APManager.getNextShopLocation(depth);
         else location = APManager.getNextLootLocation(depth);
+        this.depth = depth;
+        this.forShop = forShop;
     }
     public APLootItem(APLocation location) {
         this.location = location;
@@ -43,6 +47,12 @@ public class APLootItem extends Item {
         GameScene.pickUp(this, pos);
         hero.spendAndNext( pickupDelay() );
         Sample.INSTANCE.play(Assets.Sounds.ITEM);
+
+        if (forShop) {
+            APManager.removeShopLocation(location, depth);
+        } else if (depth != -1) {
+            APManager.removeLootLocation(location, depth);
+        }
 
         APManager.checkLocation(location, true);
 
