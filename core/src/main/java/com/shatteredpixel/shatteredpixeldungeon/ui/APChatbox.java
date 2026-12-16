@@ -17,7 +17,7 @@ public class APChatbox extends Component {
         super();
         createChildren();
 
-        chat = new Chat(text);
+        chat = new Chat(this, text);
         APChat.signal.add(chat);
 
         pane = new ScrollPane(chat);
@@ -37,15 +37,19 @@ public class APChatbox extends Component {
 
     private class Chat extends Component implements Signal.Listener<String> {
 
+        private APChatbox chatbox;
+
         private ArrayList<String> messages = new ArrayList<>();
 
-        private Chat(String[] text) {
+        private Chat(APChatbox chatbox, String[] text) {
             super();
 
             for (String msg : text) {
                 messages.add(msg);
                 add( PixelScene.renderTextBlock(msg, 6) );
             }
+
+            this.chatbox = chatbox;
 
         }
 
@@ -94,7 +98,7 @@ public class APChatbox extends Component {
                     }
                 }
 
-                layout();
+                chatbox.layout();
 
                 msgsToAdd.clear();
 

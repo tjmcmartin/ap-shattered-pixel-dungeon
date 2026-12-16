@@ -1007,12 +1007,10 @@ public class GameScene extends PixelScene {
 
 		if (SPDSettings.interfaceSize() == 0) {
 			float width = Math.round(uiCamera.width * 2f/3f)- insets.right;
-			scene.apLog.setRect(uiCamera.width - insets.right - width, scene.menu.bottom()+2, width, 0);
+			scene.apLog.setRect(uiCamera.width - insets.right - width, scene.menu.bottom()+2, width, 200);
 		} else {
-			scene.apLog.setRect(uiCamera.width - insets.right - 160, scene.menu.bottom()+2 , 160, 0);
+			scene.apLog.setRect(uiCamera.width - insets.right - 160, scene.menu.bottom()+2 , 160, 200);
 		}
-		System.out.println(scene.apLog.left() + ", " + scene.apLog.top());
-		System.out.println(scene.menu.left() + ", " + scene.menu.top());
 
 		float pos = scene.toolbar.top();
 		if (tagsOnLeft && SPDSettings.interfaceSize() > 0){
