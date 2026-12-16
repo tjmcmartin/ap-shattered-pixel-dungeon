@@ -341,8 +341,6 @@ public class APManager {
                             break;
                     }
                     break;
-                default:
-                    APChat.i("[TODO] The item " + item + " does nothing atm, sorry!");
             }
         }
 
@@ -408,6 +406,13 @@ public class APManager {
     public static boolean hasEquipmentType(Generator.Category genCat) {
         APItem.Subcategory cat = APItem.Subcategory.fromString( genCat.name() );
         return !availableItems.get(cat).isEmpty();
+    }
+
+    public static boolean hasLootType(Class<? extends Item> clazz) {
+        if (clazz.equals(TrinketCatalyst.class) || clazz.equals(Runestone.class)) return true;
+
+        var item = APItem.fromString( APItem.classToEnum(clazz.getSimpleName()) );
+        return APManager.hasItem(item);
     }
 
     public static int getMaxLevel(HeroClass heroClass) {

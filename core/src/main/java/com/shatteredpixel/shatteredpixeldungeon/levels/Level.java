@@ -826,6 +826,9 @@ public abstract class Level implements Bundlable {
 			return item;
 		}
 
+		if (!APManager.hasLootType(match))
+			return null;
+
 		for (Item item : itemsToSpawn){
 			if (match.isInstance(item)){
 				itemsToSpawn.remove( item );
