@@ -592,8 +592,8 @@ public class Dungeon {
 	}
 
 	public static boolean apLootItemNeeded() {
-		//3 items each floor set
-		int apItemLeftThisSet = 3 - (LimitedDrops.AP_LOOT_ITEM.count - (depth / 5));
+		//min-max items each floor set
+		int apItemLeftThisSet = Random.IntRange(APManager.min_loot_locations, APManager.max_loot_locations) - (LimitedDrops.AP_LOOT_ITEM.count - (depth / 5));
 		if (apItemLeftThisSet <= 0 || APManager.noLootLocations(depth)) return false;
 
 		int floorThisSet = (depth % 5);

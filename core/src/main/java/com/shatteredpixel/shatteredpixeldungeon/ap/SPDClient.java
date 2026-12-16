@@ -2,6 +2,8 @@ package com.shatteredpixel.shatteredpixeldungeon.ap;
 
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 
 import io.github.archipelagomw.Client;
@@ -41,7 +43,7 @@ public class SPDClient extends Client {
             seedName = event.getSeedName();
             saveID = seedName + ":" + slot;
 
-            APConnector.onSuccessfulConnect(saveID);
+            APConnector.onSuccessfulConnect(saveID, event.getSlotData(Map.class));
         } else {
             APConnector.onFailedConnect(event.getResult().name());
         }

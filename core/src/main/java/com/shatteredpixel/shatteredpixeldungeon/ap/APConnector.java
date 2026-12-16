@@ -18,6 +18,8 @@ import com.watabou.noosa.Scene;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 import io.github.archipelagomw.events.ConnectionResultEvent;
 
@@ -42,11 +44,11 @@ public class APConnector {
         return client;
     }
 
-    public static void onSuccessfulConnect(String saveID) {
+    public static void onSuccessfulConnect(String saveID, Map<String, Object> data) {
         if (!(ShatteredPixelDungeon.scene() instanceof ConnectScene)) return;
 
         //reset APManager attributes
-        APManager.reset();
+        APManager.reset(data);
         Generator.resetDefaults();
 
         int slot = APDataSaver.findSlot(saveID);

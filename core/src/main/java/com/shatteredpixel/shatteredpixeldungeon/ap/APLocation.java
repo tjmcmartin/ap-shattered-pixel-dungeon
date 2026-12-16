@@ -1137,37 +1137,37 @@ public enum APLocation {
     CLERIC_HALS_ITEM_5 (3599);
 
     public enum shopLocationType {
-        WARRIOR_PRISON (2600, 20),
-        WARRIOR_CAVES (2620, 15),
-        WARRIOR_CITY (2635, 10),
-        WARRIOR_HALLS (2645, 5),
-        MAGE_PRISON (2650, 20),
-        MAGE_CAVES (2670, 15),
-        MAGE_CITY (2685, 10),
-        MAGE_HALLS (2695, 5),
-        ROGUE_PRISON (2700, 20),
-        ROGUE_CAVES (2720, 15),
-        ROGUE_CITY (2735, 10),
-        ROGUE_HALLS (2745, 5),
-        HUNTRESS_PRISON (2750, 20),
-        HUNTRESS_CAVES (2770, 15),
-        HUNTRESS_CITY (2785, 10),
-        HUNTRESS_HALLS (2795, 5),
-        DUELIST_PRISON (2800, 20),
-        DUELIST_CAVES (2820, 15),
-        DUELIST_CITY (2835, 10),
-        DUELIST_HALLS (2845, 5),
-        CLERIC_PRISON (2850, 20),
-        CLERIC_CAVES (2870, 15),
-        CLERIC_CITY (2885, 10),
-        CLERIC_HALLS (2895 ,15),
-        GLOBAL (2900, 100);
+        WARRIOR_PRISON (23000, 0),
+        WARRIOR_CAVES (23200, 1),
+        WARRIOR_CITY (23400, 2),
+        WARRIOR_HALLS (23600, 3),
+        MAGE_PRISON (28000, 0),
+        MAGE_CAVES (28200, 1),
+        MAGE_CITY (28400, 2),
+        MAGE_HALLS (28600, 3),
+        ROGUE_PRISON (33000, 0),
+        ROGUE_CAVES (33200, 1),
+        ROGUE_CITY (33400, 2),
+        ROGUE_HALLS (33600, 3),
+        HUNTRESS_PRISON (38000, 0),
+        HUNTRESS_CAVES (38200, 1),
+        HUNTRESS_CITY (38400, 2),
+        HUNTRESS_HALLS (38600, 3),
+        DUELIST_PRISON (43000, 0),
+        DUELIST_CAVES (43200, 1),
+        DUELIST_CITY (43400, 2),
+        DUELIST_HALLS (43600, 3),
+        CLERIC_PRISON (48000, 0),
+        CLERIC_CAVES (48200, 1),
+        CLERIC_CITY (48400, 2),
+        CLERIC_HALLS (48600 ,3),
+        GLOBAL (50000, -1);
 
         public final int startApid;
-        public final int total;
-        shopLocationType(int startApid, int total) {
+        public final int region;
+        shopLocationType(int startApid, int region) {
             this.startApid = startApid;
-            this.total = total;
+            this.region = region;
         }
 
         public static shopLocationType fromString(String name) {
@@ -1192,42 +1192,42 @@ public enum APLocation {
     }
 
     public enum lootLocationType {
-        WARRIOR_SEWERS (3050, 15),
-        WARRIOR_PRISON (3065, 13),
-        WARRIOR_CAVES (3078, 10),
-        WARRIOR_CITY (3088, 7),
-        WARRIOR_HALLS (3095, 5),
-        MAGE_SEWERS (3150, 15),
-        MAGE_PRISON (3165, 13),
-        MAGE_CAVES (3178, 10),
-        MAGE_CITY (3188, 7),
-        MAGE_HALLS (3195, 5),
-        ROGUES_SEWERS (3250, 15),
-        ROGUE_PRISON (3265, 13),
-        ROGUE_CAVES (3278, 10),
-        ROGUE_CITY (3288, 7),
-        ROGUE_HALLS (3295, 5),
-        HUNTRESS_SEWERS (3350, 15),
-        HUNTRESS_PRISON (3365, 13),
-        HUNTRESS_CAVES (3378, 10),
-        HUNTRESS_CITY (3388, 7),
-        HUNTRESS_HALLS (3395, 5),
-        DUELIST_SEWERS (3450, 15),
-        DUELIST_PRISON (3465, 13),
-        DUELIST_CAVES (3478, 10),
-        DUELIST_CITY (3488, 7),
-        DUELIST_HALLS (3495, 5),
-        CLERIC_SEWERS (3550, 15),
-        CLERIC_PRISON (3565, 13),
-        CLERIC_CAVES (3578, 10),
-        CLERIC_CITY (3588, 7),
-        CLERIC_HALLS (3595 , 5);
+        WARRIOR_SEWERS (22000, 0),
+        WARRIOR_PRISON (22200, 1),
+        WARRIOR_CAVES (22400, 2),
+        WARRIOR_CITY (22600, 3),
+        WARRIOR_HALLS (22800, 4),
+        MAGE_SEWERS (27000, 0),
+        MAGE_PRISON (27200, 1),
+        MAGE_CAVES (27400, 2),
+        MAGE_CITY (27600, 3),
+        MAGE_HALLS (27800, 4),
+        ROGUE_SEWERS (32000, 0),
+        ROGUE_PRISON (32200, 1),
+        ROGUE_CAVES (32400, 2),
+        ROGUE_CITY (32600, 3),
+        ROGUE_HALLS (32800, 4),
+        HUNTRESS_SEWERS (37000, 0),
+        HUNTRESS_PRISON (37200, 1),
+        HUNTRESS_CAVES (37400, 2),
+        HUNTRESS_CITY (37600, 3),
+        HUNTRESS_HALLS (37800, 4),
+        DUELIST_SEWERS (42000, 0),
+        DUELIST_PRISON (42200, 1),
+        DUELIST_CAVES (42400, 2),
+        DUELIST_CITY (42600, 3),
+        DUELIST_HALLS (42800, 4),
+        CLERIC_SEWERS (47000, 0),
+        CLERIC_PRISON (47200, 1),
+        CLERIC_CAVES (47400, 2),
+        CLERIC_CITY (47600, 3),
+        CLERIC_HALLS (47800 , 4);
 
         public final int startApid;
-        public final int total;
-        lootLocationType(int startApid, int total) {
+        public final int region;
+        lootLocationType(int startApid, int region) {
             this.startApid = startApid;
-            this.total = total;
+            this.region = region;
         }
 
         public static lootLocationType fromString(String name) {

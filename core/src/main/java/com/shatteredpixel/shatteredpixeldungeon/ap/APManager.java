@@ -10,7 +10,8 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Queue;
-import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import com.shatteredpixel.shatteredpixeldungeon.APDataSaver;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
@@ -47,7 +48,12 @@ public class APManager {
     public static int wins;
     public static int requiredWins;
 
-    public static int warrior_max_level = 30;
+    public static int min_shop_locations;
+    public static int max_shop_locations;
+    public static int min_loot_locations;
+    public static int max_loot_locations;
+
+    public static int warrior_max_level = 1;
     public static int mage_max_level = 1;
     public static int rogue_max_level = 1;
     public static int huntress_max_level = 1;
@@ -70,7 +76,7 @@ public class APManager {
     public static EnumMap<HeroClass, Map<String, Integer>> regionLoot = new EnumMap<>(HeroClass.class);
     public static EnumMap<HeroClass, Map<String, Integer>> regionShops = new EnumMap<>(HeroClass.class);
 
-    public static void reset() {
+    public static void reset(Map<String, Object> data) {
 
         receivedItems.clear();
         completedChecks.clear();
@@ -78,7 +84,12 @@ public class APManager {
 
         wins = 0;
 
-        warrior_max_level = 30;
+        min_shop_locations = (int) data.get("min_items_per_shop");
+        max_shop_locations = (int) data.get("max_items_per_shop");
+        min_loot_locations = (int) data.get("min_items_per_region");
+        max_loot_locations = (int) data.get("max_items_per_region");
+
+        warrior_max_level = 1;
         mage_max_level = 1;
         rogue_max_level = 1;
         huntress_max_level = 1;
@@ -100,8 +111,9 @@ public class APManager {
         spawnedShopLocations.clear();
         for (APLocation.shopLocationType region : APLocation.shopLocationType.values()) {
             shopLocations.put(region, new ArrayList<>());
-            for (int i = 0; i < region.total - 1; i++) {
             spawnedShopLocations.put(region, new ArrayList<>());
+            int total = ((ArrayList<Integer>) data.get("total_shop_locations")).get(region.region+1);
+            for (int i = 0; i < total - 1; i++) {
                 shopLocations.get(region).add(region.startApid + i);
             }
             Collections.shuffle(shopLocations.get(region));
@@ -119,8 +131,9 @@ public class APManager {
         spawnedLootLocations.clear();
         for (APLocation.lootLocationType region : APLocation.lootLocationType.values()) {
             lootLocations.put(region, new ArrayList<>());
-            for (int i = 0; i < region.total; i++) {
             spawnedLootLocations.put(region, new ArrayList<>());
+            int total = ((ArrayList<Integer>) data.get("total_loot_locations")).get(region.region);
+            for (int i = 0; i < total; i++) {
                 lootLocations.get(region).add(region.startApid + i);
             }
             Collections.shuffle(lootLocations.get(region));
@@ -632,8 +645,6 @@ public class APManager {
     }
 
     public static void restore( Bundle bundle) {
-
-        reset();
 
         String[] itemNames = bundle.getStringArray(RECEIVED_ITEM_NAMES);
         int [] itemCounts = bundle.getIntArray(RECEIVED_ITEM_COUNTS);

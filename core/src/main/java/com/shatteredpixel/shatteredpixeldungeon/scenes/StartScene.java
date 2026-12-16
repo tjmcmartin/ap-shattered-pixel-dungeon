@@ -297,8 +297,6 @@ public class StartScene extends PixelScene {
 				GamesInProgress.selectedClass = null;
 				GamesInProgress.curSlot = slot;
 
-				APManager.reset();
-
 				ShatteredPixelDungeon.switchScene(HeroSelectScene.class);
 			} else {
 				ShatteredPixelDungeon.scene().add( new WndGameInProgress(slot));
