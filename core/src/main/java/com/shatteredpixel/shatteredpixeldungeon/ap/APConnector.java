@@ -22,6 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import io.github.archipelagomw.events.ConnectionResultEvent;
+import io.github.archipelagomw.parts.Game;
 
 public class APConnector {
 
@@ -50,6 +51,10 @@ public class APConnector {
         //reset APManager attributes
         APManager.reset(data);
         Generator.resetDefaults();
+
+        Game game = client.getDataPackage().getGame(client.getGame());
+        APLocation.setTable(game.locationNameToId);
+
 
         int slot = APDataSaver.findSlot(saveID);
         int total = APDataSaver.getTotalSlots();
@@ -122,10 +127,7 @@ public class APConnector {
         return reason.replaceAll("(?<=[a-z])(?=[A-Z])", "_").toLowerCase();
     }
 
-    public static void sendCheck(int id) {
-
-        client.scoutLocations(new ArrayList<>(id));
-
+    public static void sendCheck(long id) {
         client.checkLocation(id);
     }
 

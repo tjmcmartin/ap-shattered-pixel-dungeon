@@ -852,8 +852,8 @@ public abstract class Mob extends Char {
 				Bestiary.setSeen(getClass());
 				Bestiary.countEncounter(getClass());
 
-				APLocation location = APLocation.fromString(Dungeon.hero.heroClass.name().toUpperCase() + "_DEFEAT_" + getClass().getSimpleName());
-				if (location != null) {
+				long location = APLocation.fromString(Messages.capitalize( Dungeon.hero.heroClass.name().toLowerCase() ) + " " + getClass().getSimpleName() + " Kill");
+				if (location != 0) {
 					if (APManager.isUnchecked(location)) APManager.kills.put(Dungeon.hero.heroClass, APManager.kills.get(Dungeon.hero.heroClass) + 1);
 					APManager.checkLocation(location);
 				}

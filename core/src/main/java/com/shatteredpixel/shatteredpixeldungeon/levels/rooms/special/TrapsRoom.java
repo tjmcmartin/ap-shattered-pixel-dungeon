@@ -131,7 +131,7 @@ public class TrapsRoom extends SpecialRoom {
 	
 	private static Item prize( Level level ) {
 
-		APLocation loc = APLocation.fromNames(Dungeon.hero.heroClass, TrapsRoom.class);
+		long loc = APLocation.fromNames(Dungeon.hero.heroClass, TrapsRoom.class);
 		if (APManager.isUnchecked( loc )) {
 			return new APLootItem( loc );
 		}

@@ -657,8 +657,8 @@ public class GameScene extends PixelScene {
 			}
 
 			if (Dungeon.depth > 1 && Dungeon.depth < 27) {
-				APLocation location = APLocation.fromString(Dungeon.hero.heroClass.name().toUpperCase() + "_CLEAR_FLOOR_" + (Dungeon.depth - 1));
-				if (location != null) {
+				long location = APLocation.fromString(Messages.capitalize( Dungeon.hero.heroClass.name().toLowerCase() ) + " Clear Floor " + (Dungeon.depth - 1));
+				if (location != 0) {
 					if (APManager.isUnchecked(location)) APManager.levelClears.put( Dungeon.hero.heroClass, APManager.levelClears.get(Dungeon.hero.heroClass) + 1);
 					APManager.checkLocation(location);
 				}

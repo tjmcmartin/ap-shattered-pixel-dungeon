@@ -108,7 +108,7 @@ public class PoolRoom extends SpecialRoom {
 
 	private static Item prize( Level level ) {
 
-		APLocation loc = APLocation.fromNames(Dungeon.hero.heroClass, PoolRoom.class);
+		long loc = APLocation.fromNames(Dungeon.hero.heroClass, PoolRoom.class);
 		if (APManager.isUnchecked( loc )) {
 			return new APLootItem( loc );
 		}

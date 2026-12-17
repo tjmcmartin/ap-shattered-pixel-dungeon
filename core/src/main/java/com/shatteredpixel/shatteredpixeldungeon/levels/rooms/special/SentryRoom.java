@@ -180,7 +180,7 @@ public class SentryRoom extends SpecialRoom {
 
 	private static Item prize(Level level ) {
 
-		APLocation loc = APLocation.fromNames(Dungeon.hero.heroClass, SentryRoom.class);
+		long loc = APLocation.fromNames(Dungeon.hero.heroClass, SentryRoom.class);
 		if (APManager.isUnchecked( loc )) {
 			return new APLootItem( loc );
 		}

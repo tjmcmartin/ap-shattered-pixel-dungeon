@@ -86,7 +86,7 @@ public class LibraryRoom extends SpecialRoom {
 	private static boolean apItem;
 	private static Item prize( Level level ) {
 
-		APLocation loc = APLocation.fromNames(Dungeon.hero.heroClass, LibraryRoom.class);
+		long loc = APLocation.fromNames(Dungeon.hero.heroClass, LibraryRoom.class);
 		if (!apItem && APManager.isUnchecked( loc )) {
 			apItem = true;
 			return new APLootItem( loc );

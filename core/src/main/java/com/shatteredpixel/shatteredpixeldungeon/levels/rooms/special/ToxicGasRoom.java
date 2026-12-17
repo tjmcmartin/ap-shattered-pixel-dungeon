@@ -102,7 +102,7 @@ public class ToxicGasRoom extends SpecialRoom {
 		level.drop(mainGold, furthestPos).type = Heap.Type.SKELETON;
 
 		boolean apItem = false;
-		APLocation loc = APLocation.fromNames(Dungeon.hero.heroClass, ToxicGasRoom.class);
+		long loc = APLocation.fromNames(Dungeon.hero.heroClass, ToxicGasRoom.class);
 		for (int i = 0; i < 2; i++){
 			Item item = level.findPrizeItem(TrinketCatalyst.class);
 			if (!apItem && APManager.isUnchecked( loc )) {

@@ -92,7 +92,7 @@ public class ArmoryRoom extends SpecialRoom {
 	private static boolean apItem;
 	private static Item prize( Level level ) {
 
-		APLocation loc = APLocation.fromNames(Dungeon.hero.heroClass, ArmoryRoom.class);
+		long loc = APLocation.fromNames(Dungeon.hero.heroClass, ArmoryRoom.class);
 		if (!apItem && APManager.isUnchecked( loc )) {
 			apItem = true;
 			return new APLootItem( loc );

@@ -17,7 +17,7 @@ public class APLootItem extends Item {
         image = ItemSpriteSheet.AP_ITEM;
     }
 
-    private APLocation location;
+    private long location;
     private boolean forShop;
     private int depth = -1;
 
@@ -72,7 +72,7 @@ public class APLootItem extends Item {
     @Override
     public String name() {
         //TODO change this once ap server connection is implemented
-        return "AP_Item at " + location.name();
+        return "AP_Item at " + location;
     }
 
     @Override
@@ -98,6 +98,6 @@ public class APLootItem extends Item {
     @Override
     public void restoreFromBundle(Bundle bundle) {
         super.restoreFromBundle(bundle);
-        location = bundle.getEnum(LOCATION, APLocation.class);
+        location = bundle.getLong(LOCATION);
     }
 }

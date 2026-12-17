@@ -52,7 +52,7 @@ public class TreasuryRoom extends SpecialRoom {
 		int n = Random.IntRange( 2, 3 );
 		float mimicChance = 1/5f * MimicTooth.mimicChanceMultiplier();
 		boolean apItem = false;
-		APLocation loc = APLocation.fromNames(Dungeon.hero.heroClass, TreasuryRoom.class);
+		long loc = APLocation.fromNames(Dungeon.hero.heroClass, TreasuryRoom.class);
 		for (int i=0; i < n; i++) {
 			Item item = level.findPrizeItem(TrinketCatalyst.class);
 			if (!apItem && APManager.isUnchecked( loc )) {

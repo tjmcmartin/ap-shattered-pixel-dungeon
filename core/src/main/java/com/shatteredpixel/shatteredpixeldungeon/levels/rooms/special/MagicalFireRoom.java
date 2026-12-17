@@ -124,7 +124,7 @@ public class MagicalFireRoom extends SpecialRoom {
 	private static boolean apItem;
 	private static Item prize( Level level ) {
 
-		APLocation loc = APLocation.fromNames(Dungeon.hero.heroClass, MagicalFireRoom.class);
+		long loc = APLocation.fromNames(Dungeon.hero.heroClass, MagicalFireRoom.class);
 		if (!apItem && APManager.isUnchecked( loc )) {
 			apItem = true;
 			return new APLootItem( loc );
