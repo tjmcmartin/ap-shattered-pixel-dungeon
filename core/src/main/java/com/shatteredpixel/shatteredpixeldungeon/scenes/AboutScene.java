@@ -64,6 +64,23 @@ public class AboutScene extends PixelScene {
 		Component content = list.content();
 		content.clear();
 
+		//*** AP SPD Credits ***
+
+//		final int APSPD_COLOR = 0xb04ce6; purple
+		final int APSPD_COLOR = 0xe6a64c;
+		CreditsBlock apspd = new CreditsBlock(true, APSPD_COLOR,
+				"AP Shattered Pixel Dungeon",
+				Icons.SHPX.get(),
+				"Developed by : _FrenchToast17_\nRandomizer based on Shatterid Pixel Dungeon",
+				"FrenchToast's github",
+				"https://github.com/tjmcmartin");
+		if (landscape()) {
+			apspd.setRect((Camera.main.width - colWidth)/2f, insets.top + 10, 120, 0);
+		} else {
+			apspd.setRect((Camera.main.width - colWidth)/2f, insets.top + 6, 120, 0);
+		}
+		content.add(apspd);
+
 		//*** Shattered Pixel Dungeon Credits ***
 
 		CreditsBlock shpx = new CreditsBlock(true, Window.SHPX_COLOR,
@@ -73,9 +90,9 @@ public class AboutScene extends PixelScene {
 				"ShatteredPixel.com",
 				"https://ShatteredPixel.com");
 		if (landscape()){
-			shpx.setRect((w - fullWidth)/2f - 6, insets.top + 10, 120, 0);
+			shpx.setRect((w - fullWidth)/2f - 6, apspd.bottom() + 14, 120, 0);
 		} else {
-			shpx.setRect((w - fullWidth)/2f, insets.top + 6, 120, 0);
+			shpx.setRect((w - fullWidth)/2f, apspd.bottom() + 8, 120, 0);
 		}
 		content.add(shpx);
 
@@ -92,6 +109,8 @@ public class AboutScene extends PixelScene {
 			alex.setPos(w/2f - colWidth/2f, shpx.bottom()+5);
 		}
 		content.add(alex);
+
+		addLine(Math.min(shpx.top() - 4, alex.top() - 4), content);
 
 		CreditsBlock celesti = new CreditsBlock(false, Window.SHPX_COLOR,
 				"Sound Effects:",
