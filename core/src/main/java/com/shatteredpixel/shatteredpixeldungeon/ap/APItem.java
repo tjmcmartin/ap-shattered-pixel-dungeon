@@ -8,6 +8,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Poison;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Roots;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vulnerable;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weakness;
+import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.levels.traps.AlarmTrap;
 import com.shatteredpixel.shatteredpixeldungeon.levels.traps.BlazingTrap;
 import com.shatteredpixel.shatteredpixeldungeon.levels.traps.BurningTrap;
@@ -29,7 +30,10 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.traps.SummoningTrap;
 import com.shatteredpixel.shatteredpixeldungeon.levels.traps.ToxicTrap;
 import com.shatteredpixel.shatteredpixeldungeon.levels.traps.Trap;
 import com.shatteredpixel.shatteredpixeldungeon.levels.traps.WarpingTrap;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 
+import java.lang.reflect.InvocationTargetException;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.ArrayList;
@@ -172,7 +176,7 @@ public enum APItem {
     ASCENDED_FORM (Category.ARMOR_ABILITY, Subcategory.CLERIC, null, 15, 1145),
     TRINITY (Category.ARMOR_ABILITY, Subcategory.CLERIC, null, 16, 1146),
     POWER_OF_MANY (Category.ARMOR_ABILITY, Subcategory.CLERIC, null, 17, 1147),
-    HERTY_MEAL (Category.TALENT, null, null, 0, 1150),
+    HEARTY_MEAL (Category.TALENT, null, null, 0, 1150),
     VETERANS_INTUITION (Category.TALENT, null, null, 1, 1151),
     PROVOKED_ANGER (Category.TALENT, null, null, 2, 1152),
     IRON_WILL (Category.TALENT, null, null, 3, 1153),
@@ -224,111 +228,111 @@ public enum APItem {
     TELEFRAG (Category.TALENT, null, null, 49, 1199),
     REMOTE_BEACON (Category.TALENT, null, null, 50, 1200),
     LONGRANGE_WARP (Category.TALENT, null, null, 51, 1201),
-    CACHED_RATIONS (Category.TALENT, null, null, 42, 1202),
-    THIEFS_INTUITION (Category.TALENT, null, null, 43, 1203),
-    SUCKER_PUNCH (Category.TALENT, null, null, 44, 1204),
-    PROTECTIVE_SHADOWS (Category.TALENT, null, null, 45, 1205),
-    MYSTICAL_MEAL (Category.TALENT, null, null, 46, 1206),
-    INSCRIBED_STEALTH (Category.TALENT, null, null, 47, 1207),
-    WIDE_SEARCH (Category.TALENT, null, null, 48, 1208),
-    SILENT_STEPS (Category.TALENT, null, null, 49, 1209),
-    ROGUES_FORESIGHT (Category.TALENT, null, null, 50, 1210),
-    ENHANCED_RINGS (Category.TALENT, null, null, 51, 1211),
-    LIGHT_CLOAK (Category.TALENT, null, null, 52, 1212),
-    ENHANCED_LETHALITY (Category.TALENT, null, null, 53, 1213),
-    ASSASSINS_REACH (Category.TALENT, null, null, 54, 1214),
-    BOUNTY_HUNTER (Category.TALENT, null, null, 55, 1215),
-    EVASIVE_ARMOR (Category.TALENT, null, null, 56, 1216),
-    PROJECTILE_MOMENTUM (Category.TALENT, null, null, 57, 1217),
-    SPEEDY_STEALTH (Category.TALENT, null, null, 58, 1218),
-    HASTY_RETREAT (Category.TALENT, null, null, 59, 1219),
-    BODY_REPLACEMENT (Category.TALENT, null, null, 60, 1220),
-    SHADOW_STEP (Category.TALENT, null, null, 61, 1221),
-    FEAR_THE_REAPER (Category.TALENT, null, null, 62, 1222),
-    DEATHLY_DURABILITY (Category.TALENT, null, null, 63, 1223),
-    DOUBLE_MARK (Category.TALENT, null, null, 64, 1224),
-    SHADOW_BLADE (Category.TALENT, null, null, 65, 1225),
-    CLONED_ARMOR (Category.TALENT, null, null, 66, 1226),
-    PERFECT_COPY (Category.TALENT, null, null, 67, 1227),
-    NATURES_BOUNTY (Category.TALENT, null, null, 68, 1228),
-    SURVIVALISTS_INTUITION (Category.TALENT, null, null, 69, 1229),
-    FOLLOWUP_STRIKE (Category.TALENT, null, null, 70, 1230),
-    NATURES_AID (Category.TALENT, null, null, 71, 1231),
-    INVIGORATING_MEAL (Category.TALENT, null, null, 72, 1232),
-    LIQUID_NATURE (Category.TALENT, null, null, 73, 1233),
-    REJUVENATING_STEPS (Category.TALENT, null, null, 74, 1234),
-    HEIGHTENED_SENSES (Category.TALENT, null, null, 75, 1235),
-    DURABLE_PROJECTILES (Category.TALENT, null, null, 76, 1236),
-    POINT_BLANK (Category.TALENT, null, null, 77, 1237),
-    SEER_SHOT (Category.TALENT, null, null, 78, 1238),
-    FARSIGHT (Category.TALENT, null, null, 79, 1239),
-    SHARED_ENCHANTMENT (Category.TALENT, null, null, 80, 1240),
-    SHARED_UPGRADES (Category.TALENT, null, null, 81, 1241),
-    DURABLE_TIPS (Category.TALENT, null, null, 82, 1242),
-    BARKSKIN (Category.TALENT, null, null, 83, 1243),
-    SHIELDING_DEW (Category.TALENT, null, null, 84, 1244),
-    FAN_OF_BLADES (Category.TALENT, null, null, 85, 1245),
-    PROJECTING_BLADES (Category.TALENT, null, null, 86, 1246),
-    SPIRIT_BLADES (Category.TALENT, null, null, 87, 1247),
-    GROWING_POWER (Category.TALENT, null, null, 88, 1248),
-    NATURES_WRATH (Category.TALENT, null, null, 89, 1249),
-    WILD_MOMENTUM (Category.TALENT, null, null, 90, 1250),
-    EAGLE_EYE (Category.TALENT, null, null, 91, 1251),
-    GO_FOR_THE_EYES (Category.TALENT, null, null, 92, 1252),
-    SWIFT_SPIRIT (Category.TALENT, null, null, 93, 1253),
-    STRENGTHENING_MEAL (Category.TALENT, null, null, 94, 1254),
-    ADVENTURERS_INTUITION (Category.TALENT, null, null, 95, 1255),
-    PATIENT_STRIKE (Category.TALENT, null, null, 96, 1256),
-    AGGRESSIVE_BARRIER (Category.TALENT, null, null, 97, 1257),
-    FOCUSED_MEAL (Category.TALENT, null, null, 98, 1258),
-    LIQUID_AGILITY (Category.TALENT, null, null, 99, 1259),
-    WEAPON_RECHARGING (Category.TALENT, null, null, 100, 1260),
-    LETHAL_HASTE (Category.TALENT, null, null, 101, 1261),
-    SWIFT_EQUIP (Category.TALENT, null, null, 102, 1262),
-    PRECISE_ASSAULT (Category.TALENT, null, null, 103, 1263),
-    DEADLY_FOLLOWUP (Category.TALENT, null, null, 104, 1264),
-    VARIED_CHARGE (Category.TALENT, null, null, 105, 1265),
-    TWIN_UPGRADES (Category.TALENT, null, null, 106, 1266),
-    COMBINED_LETHALITY (Category.TALENT, null, null, 107, 1267),
-    UNENCUMBERED_SPIRIT (Category.TALENT, null, null, 108, 1268),
-    MONASTIC_VIGOR (Category.TALENT, null, null, 109, 1269),
-    COMBINED_ENERGY (Category.TALENT, null, null, 110, 1270),
-    CLOSE_THE_GAP (Category.TALENT, null, null, 111, 1271),
-    INVIGORATING_VICTORY (Category.TALENT, null, null, 112, 1272),
-    ELIMINATION_MATCH (Category.TALENT, null, null, 113, 1273),
-    ELEMENTAL_REACH (Category.TALENT, null, null, 114, 1274),
-    STRIKING_FORCE (Category.TALENT, null, null, 115, 1275),
-    DIRECTED_POWER (Category.TALENT, null, null, 116, 1276),
-    FEIGNED_RETREAT (Category.TALENT, null, null, 117, 1277),
-    EXPOSE_WEAKNESS (Category.TALENT, null, null, 118, 1278),
-    COUNTER_ABILITY (Category.TALENT, null, null, 119, 1279),
-    SATIATED_SPELLS (Category.TALENT, null, null, 120, 1280),
-    HOLY_INTUITION (Category.TALENT, null, null, 121, 1281),
-    SEARING_LIGHT (Category.TALENT, null, null, 122, 1282),
-    SHIELD_OF_LIGHT (Category.TALENT, null, null, 123, 1283),
-    ENLIGHTENING_MEAL (Category.TALENT, null, null, 124, 1284),
-    RECALL_INSCRIPTION (Category.TALENT, null, null, 125, 1285),
-    SUNRAY (Category.TALENT, null, null, 126, 1286),
-    DIVINE_SENSE (Category.TALENT, null, null, 127, 1287),
-    BLESS (Category.TALENT, null, null, 128, 1288),
-    CLEANSE (Category.TALENT, null, null, 129, 1289),
-    LIGHT_READING (Category.TALENT, null, null, 130, 1290),
-    HOLY_LANCE (Category.TALENT, null, null, 131, 1291),
-    HALLOWED_GROUND (Category.TALENT, null, null, 132, 1292),
-    MNEMONIC_PRAYER (Category.TALENT, null, null, 133, 1293),
-    LAY_ON_HANDS (Category.TALENT, null, null, 134, 1294),
-    AURA_OF_PROTECTION (Category.TALENT, null, null, 135, 1295),
-    WALL_OF_LIGHT (Category.TALENT, null, null, 136, 1296),
-    DIVINE_INTERVENTION (Category.TALENT, null, null, 137, 1297),
-    JUDGEMENT (Category.TALENT, null, null, 138, 1298),
-    FLASH (Category.TALENT, null, null, 139, 1299),
-    BODY_FORM (Category.TALENT, null, null, 140, 1300),
-    MIND_FORM (Category.TALENT, null, null, 141, 1301),
-    SPIRIT_FORM (Category.TALENT, null, null, 142, 1302),
-    BEAMING_RAY (Category.TALENT, null, null, 143, 1303),
-    LIFE_LINK (Category.TALENT, null, null, 144, 1304),
-    STASIS (Category.TALENT, null, null, 145, 1305),
-    HEROIC_ENERGY (Category.TALENT, null, null, 146, 1306),
+    CACHED_RATIONS (Category.TALENT, null, null, 52, 1202),
+    THIEFS_INTUITION (Category.TALENT, null, null, 53, 1203),
+    SUCKER_PUNCH (Category.TALENT, null, null, 54, 1204),
+    PROTECTIVE_SHADOWS (Category.TALENT, null, null, 55, 1205),
+    MYSTICAL_MEAL (Category.TALENT, null, null, 56, 1206),
+    INSCRIBED_STEALTH (Category.TALENT, null, null, 57, 1207),
+    WIDE_SEARCH (Category.TALENT, null, null, 58, 1208),
+    SILENT_STEPS (Category.TALENT, null, null, 59, 1209),
+    ROGUES_FORESIGHT (Category.TALENT, null, null, 60, 1210),
+    ENHANCED_RINGS (Category.TALENT, null, null, 61, 1211),
+    LIGHT_CLOAK (Category.TALENT, null, null, 62, 1212),
+    ENHANCED_LETHALITY (Category.TALENT, null, null, 63, 1213),
+    ASSASSINS_REACH (Category.TALENT, null, null, 64, 1214),
+    BOUNTY_HUNTER (Category.TALENT, null, null, 65, 1215),
+    EVASIVE_ARMOR (Category.TALENT, null, null, 66, 1216),
+    PROJECTILE_MOMENTUM (Category.TALENT, null, null, 67, 1217),
+    SPEEDY_STEALTH (Category.TALENT, null, null, 68, 1218),
+    HASTY_RETREAT (Category.TALENT, null, null, 69, 1219),
+    BODY_REPLACEMENT (Category.TALENT, null, null, 70, 1220),
+    SHADOW_STEP (Category.TALENT, null, null, 71, 1221),
+    FEAR_THE_REAPER (Category.TALENT, null, null, 72, 1222),
+    DEATHLY_DURABILITY (Category.TALENT, null, null, 73, 1223),
+    DOUBLE_MARK (Category.TALENT, null, null, 74, 1224),
+    SHADOW_BLADE (Category.TALENT, null, null, 75, 1225),
+    CLONED_ARMOR (Category.TALENT, null, null, 76, 1226),
+    PERFECT_COPY (Category.TALENT, null, null, 77, 1227),
+    NATURES_BOUNTY (Category.TALENT, null, null, 78, 1228),
+    SURVIVALISTS_INTUITION (Category.TALENT, null, null, 79, 1229),
+    FOLLOWUP_STRIKE (Category.TALENT, null, null, 80, 1230),
+    NATURES_AID (Category.TALENT, null, null, 81, 1231),
+    INVIGORATING_MEAL (Category.TALENT, null, null, 82, 1232),
+    LIQUID_NATURE (Category.TALENT, null, null, 83, 1233),
+    REJUVENATING_STEPS (Category.TALENT, null, null, 84, 1234),
+    HEIGHTENED_SENSES (Category.TALENT, null, null, 85, 1235),
+    DURABLE_PROJECTILES (Category.TALENT, null, null, 86, 1236),
+    POINT_BLANK (Category.TALENT, null, null, 87, 1237),
+    SEER_SHOT (Category.TALENT, null, null, 88, 1238),
+    FARSIGHT (Category.TALENT, null, null, 89, 1239),
+    SHARED_ENCHANTMENT (Category.TALENT, null, null, 90, 1240),
+    SHARED_UPGRADES (Category.TALENT, null, null, 91, 1241),
+    DURABLE_TIPS (Category.TALENT, null, null, 92, 1242),
+    BARKSKIN (Category.TALENT, null, null, 93, 1243),
+    SHIELDING_DEW (Category.TALENT, null, null, 94, 1244),
+    FAN_OF_BLADES (Category.TALENT, null, null, 95, 1245),
+    PROJECTING_BLADES (Category.TALENT, null, null, 96, 1246),
+    SPIRIT_BLADES (Category.TALENT, null, null, 97, 1247),
+    GROWING_POWER (Category.TALENT, null, null, 98, 1248),
+    NATURES_WRATH (Category.TALENT, null, null, 99, 1249),
+    WILD_MOMENTUM (Category.TALENT, null, null, 100, 1250),
+    EAGLE_EYE (Category.TALENT, null, null, 101, 1251),
+    GO_FOR_THE_EYES (Category.TALENT, null, null, 102, 1252),
+    SWIFT_SPIRIT (Category.TALENT, null, null, 103, 1253),
+    STRENGTHENING_MEAL (Category.TALENT, null, null, 104, 1254),
+    ADVENTURERS_INTUITION (Category.TALENT, null, null, 105, 1255),
+    PATIENT_STRIKE (Category.TALENT, null, null, 106, 1256),
+    AGGRESSIVE_BARRIER (Category.TALENT, null, null, 107, 1257),
+    FOCUSED_MEAL (Category.TALENT, null, null, 108, 1258),
+    LIQUID_AGILITY (Category.TALENT, null, null, 109, 1259),
+    WEAPON_RECHARGING (Category.TALENT, null, null, 110, 1260),
+    LETHAL_HASTE (Category.TALENT, null, null, 111, 1261),
+    SWIFT_EQUIP (Category.TALENT, null, null, 112, 1262),
+    PRECISE_ASSAULT (Category.TALENT, null, null, 113, 1263),
+    DEADLY_FOLLOWUP (Category.TALENT, null, null, 114, 1264),
+    VARIED_CHARGE (Category.TALENT, null, null, 115, 1265),
+    TWIN_UPGRADES (Category.TALENT, null, null, 116, 1266),
+    COMBINED_LETHALITY (Category.TALENT, null, null, 117, 1267),
+    UNENCUMBERED_SPIRIT (Category.TALENT, null, null, 118, 1268),
+    MONASTIC_VIGOR (Category.TALENT, null, null, 119, 1269),
+    COMBINED_ENERGY (Category.TALENT, null, null, 120, 1270),
+    CLOSE_THE_GAP (Category.TALENT, null, null, 121, 1271),
+    INVIGORATING_VICTORY (Category.TALENT, null, null, 122, 1272),
+    ELIMINATION_MATCH (Category.TALENT, null, null, 123, 1273),
+    ELEMENTAL_REACH (Category.TALENT, null, null, 124, 1274),
+    STRIKING_FORCE (Category.TALENT, null, null, 125, 1275),
+    DIRECTED_POWER (Category.TALENT, null, null, 126, 1276),
+    FEIGNED_RETREAT (Category.TALENT, null, null, 127, 1277),
+    EXPOSE_WEAKNESS (Category.TALENT, null, null, 128, 1278),
+    COUNTER_ABILITY (Category.TALENT, null, null, 129, 1279),
+    SATIATED_SPELLS (Category.TALENT, null, null, 130, 1280),
+    HOLY_INTUITION (Category.TALENT, null, null, 131, 1281),
+    SEARING_LIGHT (Category.TALENT, null, null, 132, 1282),
+    SHIELD_OF_LIGHT (Category.TALENT, null, null, 133, 1283),
+    ENLIGHTENING_MEAL (Category.TALENT, null, null, 134, 1284),
+    RECALL_INSCRIPTION (Category.TALENT, null, null, 135, 1285),
+    SUNRAY (Category.TALENT, null, null, 136, 1286),
+    DIVINE_SENSE (Category.TALENT, null, null, 137, 1287),
+    BLESS (Category.TALENT, null, null, 138, 1288),
+    CLEANSE (Category.TALENT, null, null, 139, 1289),
+    LIGHT_READING (Category.TALENT, null, null, 140, 1290),
+    HOLY_LANCE (Category.TALENT, null, null, 141, 1291),
+    HALLOWED_GROUND (Category.TALENT, null, null, 142, 1292),
+    MNEMONIC_PRAYER (Category.TALENT, null, null, 143, 1293),
+    LAY_ON_HANDS (Category.TALENT, null, null, 144, 1294),
+    AURA_OF_PROTECTION (Category.TALENT, null, null, 145, 1295),
+    WALL_OF_LIGHT (Category.TALENT, null, null, 146, 1296),
+    DIVINE_INTERVENTION (Category.TALENT, null, null, 147, 1297),
+    JUDGEMENT (Category.TALENT, null, null, 148, 1298),
+    FLASH (Category.TALENT, null, null, 149, 1299),
+    BODY_FORM (Category.TALENT, null, null, 150, 1300),
+    MIND_FORM (Category.TALENT, null, null, 151, 1301),
+    SPIRIT_FORM (Category.TALENT, null, null, 152, 1302),
+    BEAMING_RAY (Category.TALENT, null, null, 153, 1303),
+    LIFE_LINK (Category.TALENT, null, null, 154, 1304),
+    STASIS (Category.TALENT, null, null, 155, 1305),
+    HEROIC_ENERGY (Category.TALENT, null, null, 156, 1306),
     WARRIOR_PROGRESSIVE_MAX_LEVEL (Category.LEVEL, Subcategory.WARRIOR, null, 0, 1340),
     MAGE_PROGRESSIVE_MAX_LEVEL (Category.LEVEL, Subcategory.MAGE, null, 1, 1341),
     ROGUE_PROGRESSIVE_MAX_LEVEL (Category.LEVEL, Subcategory.ROGUE, null, 2, 1342),
@@ -362,7 +366,7 @@ public enum APItem {
     BLACKSMITH_QUEST (Category.QUEST, null, null, 2, 1622),
     AMBITIOUS_IMP_QUEST (Category.QUEST, null, null, 3, 1623),
     IRON_KEY (Category.KEY, null, null, 0, 1630),
-    GOLD_KEY (Category.KEY, null, null, 1, 1631),
+    GOLDEN_KEY(Category.KEY, null, null, 1, 1631),
     CRYSTAL_KEY (Category.KEY, null, null, 2, 1632),
     VELVET_POUCH (Category.EXPANDER, null, null, 0, 1640),
     POTION_BANDOLIER (Category.EXPANDER, null, null, 1, 1641),
@@ -400,20 +404,51 @@ public enum APItem {
     STORM_TRAP (Category.TRAP, Subcategory.TRAP_EFFECT, StormTrap.class, 26, 1926);
 
     public enum Category {
-        TRAP,
         CHARACTER,
         SUBCLASS,
         ARMOR_ABILITY,
+        LEVEL,
+        WEAPONRY,
         EQUIPMENT,
-        TRINKET,
         KEY,
+        ACTION,
+        TRINKET,
         EXPANDER,
         QUEST,
-        TALENT,
-        LEVEL,
         MISC,
-        WEAPONRY,
-        ACTION;
+        TALENT,
+        FILLER,
+        TRAP;
+
+        private ArrayList<APItem> items = new ArrayList<>();
+
+        private void addItem(APItem item) {
+            items.add(item);
+            total++;
+        }
+
+        private int total;
+        private int obtained;
+
+        public String title() {
+            return Messages.get(this, name()+".title");
+        }
+
+        public int totalItems() {
+            return total;
+        }
+
+        public int totalObtained() {
+            return  obtained;
+        }
+
+        public void incObtained() {
+            obtained++;
+        }
+
+        public Collection<APItem> items() {
+            return items;
+        }
 
         public static Category fromString(String name) {
             for (Category cat : values()) {
@@ -457,10 +492,11 @@ public enum APItem {
     public Class<? extends Buff> debuff = null;
     public Class<? extends Trap> trap = null;
     public final int id;
-    private final int apid;
+    private final long apid;
 
-    APItem(Category category, Subcategory subcategory, Class<?> effect, int id, int apid) {
+    APItem(Category category, Subcategory subcategory, Class<?> effect, int id, long apid) {
         this.category = category;
+        category.addItem(this);
         this.subcategory = subcategory;
         this.effect = effect;
         if (effect != null &&Buff.class.isAssignableFrom(effect)) this.debuff = (Class<? extends Buff>) effect;
@@ -477,9 +513,33 @@ public enum APItem {
         return subcategory;
     }
 
-    public int getApid() { return apid; }
+    public long getApid() { return apid; }
 
-    public static final Map<Integer, APItem> BY_ID = new HashMap<>();
+    public String className() {
+        String str = Messages.titleCase( name().replaceAll("_", " ").toLowerCase(), true );
+        return str.replaceAll(" ", "");
+    }
+
+    public String descName() {
+        return Messages.titleCase( name().replaceAll("PROGRESSIVE_", "").replaceAll("_", " ").toLowerCase() );
+    }
+
+    public String displayName() {
+        return Messages.titleCase( name().replaceAll("_", " ").toLowerCase() );
+    }
+
+    public Item item() {
+        Class<? extends Item> cls = APItem.enumToClass(this);
+        try {
+            return cls.getConstructor().newInstance();
+        } catch (NoSuchMethodException e) {
+            throw new RuntimeException("Class '"+cls+"' has no valid constructor", e);
+        } catch (InstantiationException | IllegalAccessException | InvocationTargetException e) {
+            throw new RuntimeException("Failed to instantiate object of class "+cls, e);
+        }
+    }
+
+    public static final Map<Long, APItem> BY_ID = new HashMap<>();
 
     static {
         for (APItem item : values()) {
@@ -496,7 +556,7 @@ public enum APItem {
         return null;
     }
 
-    public static APItem fromId(int id) {
+    public static APItem fromId(long id) {
         return BY_ID.get(id);
     }
 
@@ -529,6 +589,41 @@ public enum APItem {
         return className
                 .replaceAll("([a-z])([A-Z])", "$1_$2")
                 .toUpperCase();
+    }
+
+    public static Class<? extends Item> enumToClass(APItem item) {
+        StringBuilder path = new StringBuilder("com.shatteredpixel.shatteredpixeldungeon.items.");
+
+        switch (item.category) {
+            case EQUIPMENT:
+                path.append(item.subcategory.name().toLowerCase()).append("s.");
+                break;
+            case EXPANDER:
+                path.append("bags.");
+                break;
+            case TRINKET:
+                path.append("trinkets.");
+                break;
+            case KEY:
+                path.append(item.category.name().toLowerCase()).append("s.");
+                break;
+        }
+
+        if (item == ARCANE_STYLUS) {
+            path.append("Stylus");
+        } else if (item == TORCHES) {
+            path.append("Torch");
+        } else {
+            path.append(item.className());
+        }
+
+        try {
+            return (Class<? extends Item>) Class.forName(path.toString() );
+        } catch (ClassNotFoundException e) {
+            throw new RuntimeException("Class name '"+path+"' was invalid", e);
+        } catch (ClassCastException e) {
+            throw new RuntimeException("Class found at '"+path+"' is a class, but does not extend item", e);
+        }
     }
 
 }

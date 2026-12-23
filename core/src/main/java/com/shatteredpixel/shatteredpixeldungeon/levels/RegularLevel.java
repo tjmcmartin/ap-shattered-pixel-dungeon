@@ -436,7 +436,7 @@ public abstract class RegularLevel extends Level {
 					Heap dropped = drop(toDrop, cell);
 					if (heaps.get(cell) == dropped) {
 						dropped.type = Heap.Type.LOCKED_CHEST;
-						if (APManager.hasItem(APItem.GOLD_KEY)) {
+						if (APManager.hasItem(APItem.GOLDEN_KEY)) {
 							addItemToSpawn(new GoldenKey(Dungeon.depth));
 						}
 					}
@@ -456,7 +456,7 @@ public abstract class RegularLevel extends Level {
 			if (item instanceof TrinketCatalyst){
 				drop( item, cell ).type = Heap.Type.LOCKED_CHEST;
 				int keyCell = randomDropCell();
-				if (APManager.hasItem(APItem.GOLD_KEY)) {
+				if (APManager.hasItem(APItem.GOLDEN_KEY)) {
 					drop(new GoldenKey(Dungeon.depth), keyCell).type = Heap.Type.HEAP;
 				}
 				if (map[keyCell] == Terrain.HIGH_GRASS || map[keyCell] == Terrain.FURROWED_GRASS) {

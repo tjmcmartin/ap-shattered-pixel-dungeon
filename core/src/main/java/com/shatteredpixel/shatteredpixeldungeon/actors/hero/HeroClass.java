@@ -86,17 +86,27 @@ import com.watabou.utils.DeviceCompat;
 
 public enum HeroClass {
 
-	WARRIOR( HeroSubClass.BERSERKER, HeroSubClass.GLADIATOR ),
-	MAGE( HeroSubClass.BATTLEMAGE, HeroSubClass.WARLOCK ),
-	ROGUE( HeroSubClass.ASSASSIN, HeroSubClass.FREERUNNER ),
-	HUNTRESS( HeroSubClass.SNIPER, HeroSubClass.WARDEN ),
-	DUELIST( HeroSubClass.CHAMPION, HeroSubClass.MONK ),
-	CLERIC( HeroSubClass.PRIEST, HeroSubClass.PALADIN );
+	WARRIOR( 0, HeroSubClass.BERSERKER, HeroSubClass.GLADIATOR ),
+	MAGE( 1, HeroSubClass.BATTLEMAGE, HeroSubClass.WARLOCK ),
+	ROGUE( 2, HeroSubClass.ASSASSIN, HeroSubClass.FREERUNNER ),
+	HUNTRESS( 3, HeroSubClass.SNIPER, HeroSubClass.WARDEN ),
+	DUELIST( 4, HeroSubClass.CHAMPION, HeroSubClass.MONK ),
+	CLERIC( 5, HeroSubClass.PRIEST, HeroSubClass.PALADIN );
 
+	private final int id;
 	private HeroSubClass[] subClasses;
 
-	HeroClass( HeroSubClass...subClasses ) {
+	HeroClass( int id, HeroSubClass...subClasses ) {
+		this.id = id;
 		this.subClasses = subClasses;
+	}
+
+	public static HeroClass byID(int id) {
+		for (HeroClass clazz : values()) {
+			if (clazz.id == id) return clazz;
+		}
+
+		return null;
 	}
 
 	public void initHero( Hero hero ) {

@@ -52,6 +52,7 @@ public class APManager {
     public static int max_shop_locations;
     public static int min_loot_locations;
     public static int max_loot_locations;
+    public static int total_boss_rewards;
 
     public static int warrior_max_level = 1;
     public static int mage_max_level = 1;
@@ -67,10 +68,10 @@ public class APManager {
     public static EnumMap<Subcategory, EnumSet<APItem>> availableItems = new EnumMap<>(Subcategory.class);
     public static EnumMap<Subcategory, EnumSet<APItem>> availableSubclasses = new EnumMap<>(Subcategory.class);
     public static EnumMap<Subcategory, EnumSet<APItem>> availableArmorAbilities = new EnumMap<>(Subcategory.class);
-    public static EnumMap<APLocation.shopLocationType, List<Long>> shopLocations = new EnumMap<>(APLocation.shopLocationType.class);
-    public static EnumMap<APLocation.shopLocationType, List<Long>> spawnedShopLocations = new EnumMap<>(APLocation.shopLocationType.class);
-    public static EnumMap<APLocation.lootLocationType, List<Long>> lootLocations = new EnumMap<>(APLocation.lootLocationType.class);
-    public static EnumMap<APLocation.lootLocationType, List<Long>> spawnedLootLocations = new EnumMap<>(APLocation.lootLocationType.class);
+    public static EnumMap<APLocation.ShopLocationType, List<Long>> shopLocations = new EnumMap<>(APLocation.ShopLocationType.class);
+    public static EnumMap<APLocation.ShopLocationType, List<Long>> spawnedShopLocations = new EnumMap<>(APLocation.ShopLocationType.class);
+    public static EnumMap<APLocation.LootLocationType, List<Long>> lootLocations = new EnumMap<>(APLocation.LootLocationType.class);
+    public static EnumMap<APLocation.LootLocationType, List<Long>> spawnedLootLocations = new EnumMap<>(APLocation.LootLocationType.class);
     public static EnumMap<HeroClass, Integer> kills = new EnumMap<>(HeroClass.class);
     public static EnumMap<HeroClass, Integer> levelClears = new EnumMap<>(HeroClass.class);
     public static EnumMap<HeroClass, Map<String, Integer>> regionLoot = new EnumMap<>(HeroClass.class);
@@ -84,10 +85,12 @@ public class APManager {
 
         wins = 0;
 
-        min_shop_locations = (int) data.get("min_items_per_shop");
-        max_shop_locations = (int) data.get("max_items_per_shop");
-        min_loot_locations = (int) data.get("min_items_per_region");
-        max_loot_locations = (int) data.get("max_items_per_region");
+        min_shop_locations = ((Number) data.get("min_items_per_shop") ).intValue();
+        max_shop_locations = ((Number) data.get("max_items_per_shop") ).intValue();
+        min_loot_locations = ((Number) data.get("min_items_per_region") ).intValue();
+        max_loot_locations = ((Number) data.get("max_items_per_region") ).intValue();
+
+        total_boss_rewards = ((Number) data.get("boss_reward_location_number") ).intValue();
 
         warrior_max_level = 1;
         mage_max_level = 1;
@@ -109,10 +112,10 @@ public class APManager {
 
         shopLocations.clear();
         spawnedShopLocations.clear();
-        for (APLocation.shopLocationType region : APLocation.shopLocationType.values()) {
+        for (APLocation.ShopLocationType region : APLocation.ShopLocationType.values()) {
             shopLocations.put(region, new ArrayList<>());
             spawnedShopLocations.put(region, new ArrayList<>());
-            int total = ((ArrayList<Integer>) data.get("total_shop_locations")).get(region.region+1);
+            int total = ((ArrayList<Number>) data.get("total_shop_locations")).get(region.region+1).intValue();
             for (int i = 0; i < total - 1; i++) {
                 shopLocations.get(region).add(region.startApid + i);
             }
@@ -129,10 +132,10 @@ public class APManager {
 
         lootLocations.clear();
         spawnedLootLocations.clear();
-        for (APLocation.lootLocationType region : APLocation.lootLocationType.values()) {
+        for (APLocation.LootLocationType region : APLocation.LootLocationType.values()) {
             lootLocations.put(region, new ArrayList<>());
             spawnedLootLocations.put(region, new ArrayList<>());
-            int total = ((ArrayList<Integer>) data.get("total_loot_locations")).get(region.region);
+            int total = ((ArrayList<Number>) data.get("total_loot_locations")).get(region.region).intValue();
             for (int i = 0; i < total; i++) {
                 lootLocations.get(region).add(region.startApid + i);
             }
@@ -186,6 +189,8 @@ public class APManager {
         completedChecks.add(location);
         checksCount++;
 
+        APLocation.check(location);
+
         if(statUpdateNeeded) {
             String region = Dungeon.Region.byDepth().name();
             HeroClass heroClass = Dungeon.hero.heroClass;
@@ -201,12 +206,12 @@ public class APManager {
     }
 
     public static void removeShopLocation(long location, int depth) {
-        List<Long> locations = spawnedShopLocations.get( APLocation.shopLocationType.byDepth(depth) );
+        List<Long> locations = spawnedShopLocations.get( APLocation.ShopLocationType.byDepth(depth) );
         locations.remove(location);
     }
 
     public static void removeLootLocation(long location, int depth) {
-        List<Long> locations = spawnedLootLocations.get( APLocation.lootLocationType.byDepth(depth) );
+        List<Long> locations = spawnedLootLocations.get( APLocation.LootLocationType.byDepth(depth) );
         locations.remove(location);
     }
 
@@ -217,14 +222,14 @@ public class APManager {
     }
 
     public static void onDeath() {
-        for (Map.Entry<APLocation.lootLocationType, List<Long>> entry : spawnedLootLocations.entrySet()) {
+        for (Map.Entry<APLocation.LootLocationType, List<Long>> entry : spawnedLootLocations.entrySet()) {
             for (long item : entry.getValue()) {
                 lootLocations.get(entry.getKey()).add(item);
             }
             entry.getValue().clear();
         }
 
-        for (Map.Entry<APLocation.shopLocationType, List<Long>> entry : spawnedShopLocations.entrySet()) {
+        for (Map.Entry<APLocation.ShopLocationType, List<Long>> entry : spawnedShopLocations.entrySet()) {
             for (long item : entry.getValue()) {
                 shopLocations.get(entry.getKey()).add(item);
             }
@@ -243,6 +248,8 @@ public class APManager {
         while (!pendingItems.isEmpty()) {
 
             APItem item = pendingItems.poll();
+
+            item.getCategory().incObtained();
 
             if (receivedItems.containsKey(item)) {
                 receivedItems.put(item, receivedItems.get(item) + 1);
@@ -356,6 +363,10 @@ public class APManager {
         return hasItem(item);
     }
 
+    public static EnumMap<APItem, Integer> getReceivedItems() {
+        return receivedItems;
+    }
+
     public static boolean hasSubclasses(Hero hero) {
         Subcategory subCat = Subcategory.fromString( hero.heroClass.name().toUpperCase() );
         return !availableSubclasses.get(subCat).isEmpty();
@@ -435,7 +446,7 @@ public class APManager {
     }
 
     public static long getNextShopLocation(int depth) {
-        var shopType = APLocation.shopLocationType.byDepth(depth);
+        var shopType = APLocation.ShopLocationType.byDepth(depth);
         List<Long> locations = shopLocations.get( shopType );
         long location = locations.remove(locations.size()-1);
         spawnedShopLocations.get( shopType ).add(location);
@@ -443,7 +454,7 @@ public class APManager {
     }
 
     public static long getNextLootLocation(int depth) {
-        var locType = APLocation.lootLocationType.byDepth(depth);
+        var locType = APLocation.LootLocationType.byDepth(depth);
         List<Long> locations = lootLocations.get( locType );
         long location = locations.remove(locations.size()-1);
         spawnedLootLocations.get( locType ).add(location);
@@ -451,7 +462,7 @@ public class APManager {
     }
 
     public static boolean noLootLocations(int depth) {
-        return lootLocations.get( APLocation.lootLocationType.byDepth(depth) ).isEmpty();
+        return lootLocations.get( APLocation.LootLocationType.byDepth(depth) ).isEmpty();
     }
 
     public static String getKills(HeroClass hero) {
@@ -468,6 +479,27 @@ public class APManager {
 
     public static String getRegionShopStat(HeroClass hero, String region) {
         return regionShops.get(hero).get(region).toString()+"/"+SHOP_LOCATIONS.get(region);
+    }
+
+    public static boolean locationIncluded(long location, APLocation.LocationTypes type) {
+        int id = (int) type.idFromLocation(location);
+        switch (type) {
+            case ENEMY_KILLS:
+                return id < MAX_ENEMIES;
+            case FLOOR_CLEARS:
+                return id < MAX_FLOORS;
+            case BOSS_KILLS:
+                int localID = id % 100;
+                return localID < total_boss_rewards;
+            case ROOM_ITEMS:
+                return id < 15;
+            default:
+                String region = type.regionID();
+                if (APLocation.isLootLocation(location)) {
+                    return id < LOOT_LOCATIONS.get(region);
+                }
+                return id < SHOP_LOCATIONS.get(region);
+        }
     }
 
     private static final String RECEIVED_ITEM_NAMES = "received_items_names";
@@ -513,6 +545,7 @@ public class APManager {
         String[] itemNames = new String[receivedItems.size()];
         int[] itemCounts = new int[receivedItems.size()];
 
+        long[] locations = new long[completedChecks.size()];
         int i = 0;
         for (Map.Entry<APItem, Integer> entry : receivedItems.entrySet()) {
             itemNames[i] = entry.getKey().name();
@@ -611,7 +644,7 @@ public class APManager {
         bundle.put(REGION_SHOP_REGIONS, regionShopRegions);
         bundle.put(REGION_SHOP_VALUES, regionShopValues);
 
-        for (Map.Entry<APLocation.lootLocationType, List<Long>> entry : spawnedLootLocations.entrySet()) {
+        for (Map.Entry<APLocation.LootLocationType, List<Long>> entry : spawnedLootLocations.entrySet()) {
             i = 0;
             long[] spawnedLootItems = new long[entry.getValue().size()];
             for (long item : entry.getValue()) {
@@ -623,7 +656,7 @@ public class APManager {
 
 
 
-        for (Map.Entry<APLocation.shopLocationType, List<Long>> entry : spawnedShopLocations.entrySet()) {
+        for (Map.Entry<APLocation.ShopLocationType, List<Long>> entry : spawnedShopLocations.entrySet()) {
             i = 0;
             long[] spawnedShopItems = new long[entry.getValue().size()];
             for (long item : entry.getValue()) {
@@ -673,6 +706,7 @@ public class APManager {
 
         for (long location : locations) {
             completedChecks.add(location);
+            APLocation.check(location);
         }
         checksCount = bundle.getInt(CHECKS_COUNT);
         totalChecks = bundle.getInt(TOTAL_CHECKS);
@@ -731,14 +765,14 @@ public class APManager {
             }
         }
 
-        for (APLocation.lootLocationType locType : APLocation.lootLocationType.values()) {
+        for (APLocation.LootLocationType locType : APLocation.LootLocationType.values()) {
             long[] spawnedLootItems = bundle.getLongArray(SPAWNED_LOOT_ITEMS + locType);
             for (long item : spawnedLootItems) {
                 spawnedLootLocations.get(locType).add(item);
             }
         }
 
-        for (APLocation.shopLocationType locType : APLocation.shopLocationType.values()) {
+        for (APLocation.ShopLocationType locType : APLocation.ShopLocationType.values()) {
             long[] spawnedShopItems = bundle.getLongArray(SPAWNED_SHOP_ITEMS + locType);
             for (long item : spawnedShopItems) {
                 spawnedShopLocations.get(locType).add(item);

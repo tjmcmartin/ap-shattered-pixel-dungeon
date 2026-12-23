@@ -87,7 +87,7 @@ public class SecretChestChasmRoom extends SecretRoom {
 		p = new Point(left+1, top+1);
 		Painter.set(level, p, Terrain.EMPTY_SP);
 		if (chests > 0) {
-			if (APManager.hasItem(APItem.GOLD_KEY)) {
+			if (APManager.hasItem(APItem.GOLDEN_KEY)) {
 				level.drop(new GoldenKey(Dungeon.depth), level.pointToCell(p));
 			}
 			chests--;
@@ -96,7 +96,7 @@ public class SecretChestChasmRoom extends SecretRoom {
 		p.x = right-1;
 		Painter.set(level, p, Terrain.EMPTY_SP);
 		if (chests > 0) {
-			if (APManager.hasItem(APItem.GOLD_KEY)) {
+			if (APManager.hasItem(APItem.GOLDEN_KEY)) {
 				level.drop(new GoldenKey(Dungeon.depth), level.pointToCell(p));
 			}
 			chests--;
@@ -105,7 +105,7 @@ public class SecretChestChasmRoom extends SecretRoom {
 		p.y = bottom-1;
 		Painter.set(level, p, Terrain.EMPTY_SP);
 		if (chests > 0) {
-			if (APManager.hasItem(APItem.GOLD_KEY)) {
+			if (APManager.hasItem(APItem.GOLDEN_KEY)) {
 				level.drop(new GoldenKey(Dungeon.depth), level.pointToCell(p));
 			}
 			chests--;
@@ -114,7 +114,7 @@ public class SecretChestChasmRoom extends SecretRoom {
 		p.x = left+1;
 		Painter.set(level, p, Terrain.EMPTY_SP);
 		if (chests > 0) {
-			if (APManager.hasItem(APItem.GOLD_KEY)) {
+			if (APManager.hasItem(APItem.GOLDEN_KEY)) {
 				level.drop(new GoldenKey(Dungeon.depth), level.pointToCell(p));
 			}
 			chests--;

@@ -194,13 +194,17 @@ public class Messages {
 			Arrays.asList("a", "an", "and", "of", "by", "to", "the", "x", "for")
 	);
 
-	public static String titleCase( String str ){
+	public static String titleCase( String str ) {
+		return titleCase(str, false);
+	}
+
+	public static String titleCase( String str, boolean ignoreNoCaps ) {
 		//English capitalizes every word except for a few exceptions
 		if (lang == Languages.ENGLISH){
 			String result = "";
 			//split by any unicode space character
 			for (String word : str.split("(?<=\\p{Zs})")){
-				if (noCaps.contains(word.trim().toLowerCase(Locale.ENGLISH).replaceAll(":|[0-9]", ""))){
+				if (!ignoreNoCaps && noCaps.contains(word.trim().toLowerCase(Locale.ENGLISH).replaceAll(":|[0-9]", ""))){
 					result += word;
 				} else {
 					result += capitalize(word);

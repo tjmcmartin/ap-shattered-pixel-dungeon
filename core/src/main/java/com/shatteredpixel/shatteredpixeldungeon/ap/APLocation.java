@@ -4,8 +4,12 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 
+import java.util.Collection;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class APLocation {
 
@@ -63,7 +67,118 @@ public class APLocation {
     *
     */
 
-    public enum shopLocationType {
+    public enum LocationTypes {
+        FLOOR_CLEARS (500, 999),
+        ENEMY_KILLS (0, 499),
+        BOSS_KILLS(1500, 1999),
+        ROOM_ITEMS (1000, 1499),
+        SEWERS_LOOT_LOCATIONS (2000, 2199),
+        PRISON_LOOT_LOCATIONS (2200, 2399),
+        CAVES_LOOT_LOCATIONS (2400, 2599),
+        CITY_LOOT_LOCATIONS (2600, 2799),
+        HALLS_LOOT_LOCATIONS (2800, 2999),
+        PRISON_SHOP_LOCATION (3000, 3199),
+        CAVES_SHOP_LOCATIONS (3200, 3399),
+        CITY_SHOP_LOCATIONS (3400, 3599),
+        HALLS_SHOP_LOCATIONS (3600, 3799);
+
+        private long startID;
+        private long endID;
+
+        private LocationTypes(long startID, long endID) {
+            this.startID = startID;
+            this.endID = endID;
+
+            for (HeroClass clazz : HeroClass.values()) {
+                checked.put(clazz, new LinkedHashMap<>());
+            }
+        }
+
+        public final HashMap<HeroClass, LinkedHashMap<Long, Boolean>> checked = new HashMap<>();
+
+        public String title() {
+            return Messages.get(this, name() + ".title");
+        }
+
+        public Collection<Long> locations(HeroClass cls) {
+            return checked.get(cls).keySet();
+        }
+
+        public int totalLocations(HeroClass cls) {
+            return checked.get(cls).size();
+        }
+
+        public int totalChecked(HeroClass cls) {
+            int checkedTotal = 0;
+            for (boolean locChecked : checked.get(cls).values()) {
+                if (locChecked) checkedTotal++;
+            }
+            return checkedTotal;
+        }
+
+
+        public boolean isIncluded() {
+            //TODO change this to read from options
+            return true;
+        }
+
+        public String regionID() {
+            Pattern pattern = Pattern.compile("^(.+?)_");
+            Matcher matcher = pattern.matcher(this.name());
+
+            matcher.find();
+
+            return matcher.group(1);
+        }
+
+        public boolean hasLocation(long location) {
+            long normalizedID = (location-20000)%5000;
+            return (normalizedID >= startID && normalizedID <= endID);
+        }
+
+        public boolean checked(long location, HeroClass cls) {
+            return checked.get(cls).get(location);
+        }
+
+        public long idFromLocation(long location) {
+            return (location-20000)%5000 - startID;
+        }
+
+        public void markChecked(long location, HeroClass cls) {
+            checked.get(cls).put(location, true);
+        }
+
+        public static LocationTypes byLocation(long location) {
+            for (LocationTypes type : values()) {
+                if (type.hasLocation(location)) return type;
+            }
+
+            return null;
+        }
+
+        public static boolean isChecked(long location) {
+            LocationTypes type = byLocation(location);
+            return (type != null) && type.hasLocation(location);
+        }
+
+        public static void populate(Collection<Long> locations) {
+
+            for (long location : locations) {
+
+                int heroID = (int) ((location-20000f) / 5000f);
+                HeroClass clazz = HeroClass.byID(heroID);
+
+                LocationTypes type = byLocation(location);
+
+                if (APManager.locationIncluded(location, type)) {
+                    type.checked.get(clazz).put(location, false);
+                }
+            }
+        }
+
+    }
+
+    public enum ShopLocationType {
         WARRIOR_PRISON (23000, 0),
         WARRIOR_CAVES (23200, 1),
         WARRIOR_CITY (23400, 2),
@@ -92,13 +207,13 @@ public class APLocation {
 
         public final long startApid;
         public final int region;
-        shopLocationType(long startApid, int region) {
+        ShopLocationType(long startApid, int region) {
             this.startApid = startApid;
             this.region = region;
         }
 
-        public static shopLocationType fromString(String name) {
-            for (shopLocationType location : values()) {
+        public static ShopLocationType fromString(String name) {
+            for (ShopLocationType location : values()) {
                 if (location.name().equals(name)) {
                     return location;
                 }
@@ -113,12 +228,12 @@ public class APLocation {
                 20, "HALLS"
         );
 
-        public static shopLocationType byDepth(int depth) {
+        public static ShopLocationType byDepth(int depth) {
             return fromString( Dungeon.hero.heroClass.name() + "_" + BY_DEPTH.get(depth) );
         }
     }
 
-    public enum lootLocationType {
+    public enum LootLocationType {
         WARRIOR_SEWERS (22000, 0),
         WARRIOR_PRISON (22200, 1),
         WARRIOR_CAVES (22400, 2),
@@ -152,13 +267,13 @@ public class APLocation {
 
         public final long startApid;
         public final int region;
-        lootLocationType(long startApid, int region) {
+        LootLocationType(long startApid, int region) {
             this.startApid = startApid;
             this.region = region;
         }
 
-        public static lootLocationType fromString(String name) {
-            for (lootLocationType location : values()) {
+        public static LootLocationType fromString(String name) {
+            for (LootLocationType location : values()) {
                 if (location.name().equals(name)) {
                     return location;
                 }
@@ -183,7 +298,7 @@ public class APLocation {
             }
         }
 
-        public static lootLocationType byDepth(int depth) {
+        public static LootLocationType byDepth(int depth) {
             return fromString( Dungeon.hero.heroClass.name() + "_" + nameFromDepth(depth) );
         }
     }
@@ -192,6 +307,12 @@ public class APLocation {
 
     public static void setTable(Map<String,Long> table) {
         APLocation.table = table;
+        LocationTypes.populate(table.values());
+    }
+
+    public static void check(long location) {
+        LocationTypes type = APLocation.LocationTypes.byLocation(location);
+        type.markChecked(location, Dungeon.hero.heroClass);
     }
 
     public static long fromString(String name) {
@@ -201,5 +322,13 @@ public class APLocation {
 
     public static long fromNames(HeroClass heroClass, Class<?> roomClass) {
         return fromString( Messages.capitalize( heroClass.name().toLowerCase() ) + " " + roomClass.getSimpleName().replaceAll("(?<=[a-z])(?=[A-Z])", " ") );
+    }
+
+    public static boolean isLootLocation(long location) {
+        return LocationTypes.SEWERS_LOOT_LOCATIONS.hasLocation(location)
+                || LocationTypes.PRISON_LOOT_LOCATIONS.hasLocation(location)
+                || LocationTypes.CAVES_LOOT_LOCATIONS.hasLocation(location)
+                || LocationTypes.CITY_LOOT_LOCATIONS.hasLocation(location)
+                || LocationTypes.HALLS_LOOT_LOCATIONS.hasLocation(location);
     }
 }

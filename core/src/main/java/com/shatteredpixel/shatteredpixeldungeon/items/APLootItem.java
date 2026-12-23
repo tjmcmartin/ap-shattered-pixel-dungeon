@@ -33,7 +33,7 @@ public class APLootItem extends Item {
         this.depth = depth;
         this.forShop = forShop;
     }
-    public APLootItem(APLocation location) {
+    public APLootItem(long location) {
         this.location = location;
     }
 

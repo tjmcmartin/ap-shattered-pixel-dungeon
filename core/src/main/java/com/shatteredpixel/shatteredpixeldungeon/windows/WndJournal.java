@@ -28,15 +28,32 @@ import com.shatteredpixel.shatteredpixeldungeon.SPDAction;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.ArmorAbility;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CrystalSpire;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DM300;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DwarfKing;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Goo;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mimic;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Pylon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Tengu;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.YogDzewa;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Blacksmith;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Ghost;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Imp;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Wandmaker;
+import com.shatteredpixel.shatteredpixeldungeon.ap.APItem;
+import com.shatteredpixel.shatteredpixeldungeon.ap.APLocation;
+import com.shatteredpixel.shatteredpixeldungeon.ap.APManager;
 import com.shatteredpixel.shatteredpixeldungeon.items.EnergyCrystal;
 import com.shatteredpixel.shatteredpixeldungeon.items.Gold;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.ClassArmor;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.LeatherArmor;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.Potion;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.exotic.ExoticPotion;
@@ -47,7 +64,9 @@ import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfRegrowth;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfWarding;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Longsword;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MagesStaff;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.Shuriken;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Bestiary;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Catalog;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Document;
@@ -57,13 +76,19 @@ import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.plants.Plant;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.BlacksmithSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.GhostSprite;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.HeroSprite;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ImpSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.WandmakerSprite;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.TerrainFeaturesTilemap;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BadgesGrid;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BadgesList;
 import com.shatteredpixel.shatteredpixeldungeon.ui.CustomNoteButton;
+import com.shatteredpixel.shatteredpixeldungeon.ui.HeroIcon;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
 import com.shatteredpixel.shatteredpixeldungeon.ui.QuickRecipe;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
@@ -71,6 +96,7 @@ import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ScrollPane;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ScrollingGridPane;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ScrollingListPane;
+import com.shatteredpixel.shatteredpixeldungeon.ui.TalentIcon;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 import com.watabou.input.KeyBindings;
 import com.watabou.input.KeyEvent;
@@ -84,6 +110,7 @@ import com.watabou.utils.Reflection;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Map;
 
 public class WndJournal extends WndTabbed {
 	
@@ -96,6 +123,7 @@ public class WndJournal extends WndTabbed {
 	private static final int ITEM_HEIGHT	= 18;
 	
 	private GuideTab guideTab;
+	private TrackerTab trackerTab;
 	private AlchemyTab alchemyTab;
 	private NotesTab notesTab;
 	private CatalogTab catalogTab;
@@ -116,11 +144,16 @@ public class WndJournal extends WndTabbed {
 		
 		resize(width, height);
 		
-		guideTab = new GuideTab();
-		add(guideTab);
-		guideTab.setRect(0, 0, width, height);
-		guideTab.updateList();
-		
+//		guideTab = new GuideTab();
+//		add(guideTab);
+//		guideTab.setRect(0, 0, width, height);
+//		guideTab.updateList();
+
+		trackerTab = new TrackerTab();
+		add(trackerTab);
+		trackerTab.setRect(0, 0, width, height);
+		trackerTab.updateList();
+
 		alchemyTab = new AlchemyTab();
 		add(alchemyTab);
 		alchemyTab.setRect(0, 0, width, height);
@@ -153,18 +186,30 @@ public class WndJournal extends WndTabbed {
 						return Messages.get(notesTab, "title");
 					}
 				},
-				new IconTab( new ItemSprite(ItemSpriteSheet.MASTERY, null) ) {
+				new IconTab( new ItemSprite(ItemSpriteSheet.AP_ITEM, null) ) {
 					protected void select( boolean value ) {
 						super.select( value );
-						guideTab.active = guideTab.visible = value;
+						trackerTab.active = trackerTab.visible = value;
 						if (value) last_index = 1;
 					}
 
 					@Override
 					protected String hoverText() {
-						return Messages.get(guideTab, "title");
+						return Messages.get(trackerTab, "title");
 					}
 				},
+//				new IconTab( new ItemSprite(ItemSpriteSheet.MASTERY, null) ) {
+//					protected void select( boolean value ) {
+//						super.select( value );
+//						guideTab.active = guideTab.visible = value;
+//						if (value) last_index = 1;
+//					}
+//
+//					@Override
+//					protected String hoverText() {
+//						return Messages.get(guideTab, "title");
+//					}
+//				},
 				new IconTab( Icons.ALCHEMY.get() ) {
 					protected void select( boolean value ) {
 						super.select( value );
@@ -227,10 +272,123 @@ public class WndJournal extends WndTabbed {
 	@Override
 	public void offset(int xOffset, int yOffset) {
 		super.offset(xOffset, yOffset);
-		guideTab.layout();
+		trackerTab.layout();
 		alchemyTab.layout();
 		notesTab.layout();
 		catalogTab.layout();
+	}
+
+	public static class TrackerTab extends Component {
+
+		private RedButton[] tabButtons;
+		private static final int NUM_BUTTONS = 2;
+
+		public static int currentTabIdx = 0;
+		private static float[] scrollPositions = new float[NUM_BUTTONS];
+
+		private static final int LOCATIONS_IDX = 0;
+		private static final int ITEMS_IDX = 1;
+
+		private ScrollingGridPane grid;
+
+		@Override
+		protected void createChildren() {
+			tabButtons = new RedButton[NUM_BUTTONS];
+			for (int i =0; i < NUM_BUTTONS; i++) {
+				final int idx = i;
+				tabButtons[i] = new RedButton("") {
+					@Override
+					protected void onClick() {
+						currentTabIdx = idx;
+						updateList();
+					}
+				};
+				add( tabButtons[i] );
+			}
+			tabButtons[LOCATIONS_IDX].icon(new ItemSprite(ItemSpriteSheet.MOB_HOLDER));
+			tabButtons[ITEMS_IDX].icon(new ItemSprite(ItemSpriteSheet.POTION_HOLDER));
+
+			grid = new ScrollingGridPane() {
+				@Override
+				public synchronized void update() {
+					super.update();
+					scrollPositions[currentTabIdx] = content.camera.scroll.y;
+				}
+			};
+			add(grid);
+		}
+
+		@Override
+		protected void layout() {
+			super.layout();
+
+			int perRow = NUM_BUTTONS;
+			float buttonWidth = width()/perRow;
+
+			for (int i = 0; i < NUM_BUTTONS; i++) {
+				tabButtons[i].setRect(x + (i%perRow) * (buttonWidth),
+						y + (i/perRow) * (ITEM_HEIGHT),
+						buttonWidth, ITEM_HEIGHT);
+				PixelScene.align(tabButtons[i]);
+			}
+
+			grid.setRect(x,
+					tabButtons[NUM_BUTTONS-1].bottom() + 1,
+					width,
+					height - tabButtons[NUM_BUTTONS-1].height() - 1);
+		}
+
+		public void updateList() {
+
+			grid.clear();
+
+			for (int i = 0; i < NUM_BUTTONS; i++) {
+				if (i == currentTabIdx) {
+					tabButtons[i].icon().color(TITLE_COLOR);
+				} else {
+					tabButtons[i].icon().resetColor();
+				}
+			}
+
+			grid.scrollTo(0, 0);
+
+			HeroClass cls = Dungeon.hero.heroClass;
+
+			int totalLocations = 0;
+			if (currentTabIdx == LOCATIONS_IDX) {
+				int totalChecked = 0;
+				for (APLocation.LocationTypes type : APLocation.LocationTypes.values()) {
+					if (!type.isIncluded()) continue;
+					totalLocations += type.totalLocations(cls);
+					totalChecked += type.totalChecked(cls);
+				}
+				grid.addHeader("_" + Messages.get(this, "title_locations") + "_ ("+totalChecked+"/"+totalLocations+")", 9, true);
+
+				for(APLocation.LocationTypes type : APLocation.LocationTypes.values()) {
+					grid.addHeader("_" + Messages.titleCase(type.title()) + "_ ("+type.totalChecked(cls)+"/"+type.totalLocations(cls)+"):");
+					addGridAPLocations(grid, type.locations(cls));
+				}
+
+			} else {
+				int totalItems = totalLocations*6;
+				int totalObtained = 0;
+				for (Map.Entry<APItem, Integer> entry : APManager.getReceivedItems().entrySet()) {
+					totalObtained += entry.getValue();
+				}
+				grid.addHeader("_" + Messages.get(this, "title_items") + "_ ("+totalObtained+"/"+totalItems+")", 9, true);
+
+				for(APItem.Category cat : APItem.Category.values()) {
+					grid.addHeader("_" + Messages.titleCase(cat.title()) + "_ ("+cat.totalObtained()+"/"+cat.totalItems()+"):");
+					addGridAPItems(grid, cat.items());
+				}
+			}
+
+			grid.setRect(x, tabButtons[NUM_BUTTONS-1].bottom() + 1, width,
+							height - tabButtons[NUM_BUTTONS-1].height() - 1);
+
+			grid.scrollTo(0, scrollPositions[currentTabIdx]);
+
+		}
 	}
 	
 	public static class GuideTab extends Component {
@@ -740,6 +898,269 @@ public class WndJournal extends WndTabbed {
 			grid.scrollTo(0, scrollPositions[currentItemIdx]);
 		}
 		
+	}
+
+	private static void addGridAPLocations(ScrollingGridPane grid, Collection<Long> locations) {
+		for (long location : locations) {
+
+			APLocation.LocationTypes type = APLocation.LocationTypes.byLocation(location);
+			boolean checked = type.checked(location, Dungeon.hero.heroClass);
+			Image icon = null;
+			String title = null;
+			String desc = null;
+			int id = (int) type.idFromLocation(location);
+
+			switch (type) {
+				case FLOOR_CLEARS:
+					icon = new Image( Icons.STAIRS.get()  );
+					title = Messages.get( APLocation.class, "floor_location_title", id+1);
+
+					if (checked) {
+						desc = Messages.get( APLocation.class, "floor_checked_desc", id+1);
+					} else {
+						icon.lightness(0f);
+						desc = Messages.get( APLocation.class, "floor_unchecked_desc", id+1);
+					}
+					break;
+				case ENEMY_KILLS:
+					Class<?> clazz = new ArrayList<>(Bestiary.REGIONAL.seen.keySet()).get(id);
+					Mob mob = (Mob) Reflection.newInstance(clazz);
+
+					CharSprite sprite = mob.sprite();
+					sprite.idle();
+
+					String name = Messages.titleCase(mob.name());
+
+					icon = new Image(sprite);
+					title = Messages.get( APLocation.class, "enemy_location_title", name );
+
+					if (checked) {
+						desc = Messages.get( APLocation.class, "enemy_checked_desc", name);
+					} else {
+						icon.lightness(0f);
+						desc = Messages.get( APLocation.class, "enemy_unchecked_desc", name);
+					}
+					break;
+				case BOSS_KILLS:
+					Class<?> bossCls = null;
+					int bossID = id / 100;
+					int rewardID = id % 100;
+					switch (bossID) {
+						case 0:
+							bossCls = Goo.class; break;
+						case 1:
+							bossCls = Tengu.class; break;
+						case 2:
+							bossCls = DM300.class; break;
+						case 3:
+							bossCls = DwarfKing.class; break;
+						case 4:
+							bossCls = YogDzewa.class; break;
+					}
+
+					Mob boss = (Mob) Reflection.newInstance(bossCls);
+
+					CharSprite bossSprite = boss.sprite();
+					bossSprite.idle();
+
+					String bossName = Messages.titleCase(boss.name());
+
+					icon = new Image(bossSprite);
+					title = Messages.get( APLocation.class, "boss_location_title", bossName, rewardID+1);
+
+					if (checked) {
+						desc = Messages.get( APLocation.class, "boss_checked_desc", bossName);
+					} else {
+						icon.lightness(0f);
+						desc = Messages.get( APLocation.class, "boss_unchecked_desc", bossName);
+					}
+					break;
+				case ROOM_ITEMS:
+					icon = new ItemSprite(ItemSpriteSheet.AP_ITEM, null);
+
+					//TODO find some way to actually get the room name from the id
+					title = Messages.get( APLocation.class, "room_location_title", "Room");
+
+					if (checked) {
+						desc = Messages.get( APLocation.class, "room_checked_desc", "Room");
+					} else {
+						icon.lightness(0f);
+						desc = Messages.get(APLocation.class, "room_unchecked_desc", "Room");
+					}
+					break;
+				default:
+					icon = new ItemSprite(ItemSpriteSheet.AP_ITEM, null);
+					String key = null;
+					String region = null;
+
+					if (APLocation.isLootLocation(location)) {
+						key = "loot";
+					} else {
+						key = "shop";
+					}
+
+					if (type.name().contains("SEWERS")) region = "sewers";
+					else if (type.name().contains("PRISON")) region = "prison";
+					else if (type.name().contains("CAVES")) region = "caves";
+					else if (type.name().contains("CITY")) region = "city";
+					else region = "halls";
+
+					title = Messages.get( APLocation.class, key+"_location_title", region, id+1);
+					if (checked) {
+						desc = Messages.get( APLocation.class, key+"_checked_desc", region);
+					} else {
+						icon.lightness(0f);
+						desc = Messages.get( APLocation.class, key+"_unchecked_desc", region);
+					}
+					break;
+			}
+
+			if (icon.width() >= 17 || icon.height() >= 17) {
+				RectF frame = icon.frame();
+
+				float wShrink = frame.width() * (1f - 17f / icon.width());
+				if (wShrink > 0) {
+					frame.left += wShrink / 2f;
+					frame.right -= wShrink / 2f;
+				}
+				float hShrink = frame.height() * (1f - 17f / icon.height());
+				if (hShrink > 0) {
+					frame.top += hShrink / 2f;
+					frame.bottom -= hShrink / 2f;
+				}
+				icon.frame(frame);
+			}
+
+			String finalTitle = title;
+			String finalDesc = desc;
+			ScrollingGridPane.GridItem gridItem = new ScrollingGridPane.GridItem(icon) {
+				@Override
+				public boolean onClick(float x, float y) {
+					if (inside(x, y)) {
+						Image sprite = new Image(icon);
+						if (ShatteredPixelDungeon.scene() instanceof  GameScene) {
+							GameScene.show(new WndJournalItem(sprite, finalTitle, finalDesc));
+						} else {
+							ShatteredPixelDungeon.scene().addToFront(new WndJournalItem(sprite, finalTitle, finalDesc));
+						}
+
+						return true;
+					}
+					return false;
+				}
+			};
+			if (!checked) {
+				gridItem.hardLightBG(2f, 1f, 1f);
+			}
+			grid.addItem(gridItem);
+
+		}
+	}
+
+	private static void addGridAPItems(ScrollingGridPane grid, Collection<APItem> items) {
+		for (APItem item : items) {
+
+			boolean obtained = APManager.hasItem(item);
+			Image icon = null;
+			String title = null;
+			String desc = null;
+
+			switch (item.getCategory()) {
+				case CHARACTER:
+					HeroClass cls = HeroClass.byID(item.id);
+					icon = HeroSprite.avatar(cls , 0);
+					desc = cls.shortDesc();
+					break;
+				case SUBCLASS:
+					HeroSubClass subCls = HeroSubClass.valueOf( item.name() );
+					icon = new HeroIcon( subCls );
+					desc = subCls.shortDesc();
+					break;
+				case LEVEL:
+					HeroClass clazz = HeroClass.valueOf( item.name().replaceAll("_.+", "") );
+					icon = HeroSprite.avatar(clazz, 0);
+					desc = Messages.get( APItem.class, item.getCategory().name()+"_desc" );
+					break;
+				case ARMOR_ABILITY:
+					int heroID = item.id / 3;
+					int abilityID = item.id % 3;
+					ArmorAbility ability = HeroClass.byID(heroID).armorAbilities()[abilityID];
+					icon = new HeroIcon(ability);
+					desc = ability.shortDesc();
+					break;
+				case TALENT:
+					Talent talent = Talent.valueOf(item.name());
+					icon = new TalentIcon(talent);
+					desc = talent.desc();
+					break;
+				case ACTION:
+					desc = Messages.get( APItem.class, item.name()+"_desc" );
+					switch (item) {
+						case SEARCH:
+							icon = Icons.MAGNIFY.get(); break;
+						case PROGRESSIVE_ALCHEMY:
+							icon = Icons.ALCHEMY.get(); break;
+					}
+					break;
+				case QUEST:
+					switch (item.id) {
+						case 0: icon = new GhostSprite(); desc = new Ghost().description(); break;
+						case 1: icon = new WandmakerSprite(); desc = new Wandmaker().description(); break;
+						case 2: icon = new BlacksmithSprite(); desc = new Blacksmith().description(); break;
+						case 3: icon = new ImpSprite(); desc = new Imp().description(); break;
+					}
+					break;
+				//TODO do trap and filler maybe?
+				case TRAP: case FILLER: continue;
+				case WEAPONRY:
+					Item wpn;
+					switch (item.id) {
+						case 0: wpn = new Longsword(); break;
+						case 1: wpn = new LeatherArmor(); break;
+						default: wpn = new Shuriken(); break;
+					}
+					icon = new ItemSprite(wpn.image, wpn.glowing());
+					String display = (item == APItem.PROGRESSIVE_MISSILE) ? "Thrown Weapons" : item.descName();
+					desc = Messages.get( APItem.class, "general_item_desc", display )
+							+"\n\n"+ Messages.get( APItem.class, item.name()+"_desc" );
+					break;
+				default:
+					Item tmpItem = item.item();
+					icon = new ItemSprite(tmpItem.image, tmpItem.glowing());
+					desc = Messages.get( APItem.class, "general_item_desc", item.descName() )
+							+"\n\n"+ tmpItem.desc();
+			}
+
+			if (!obtained) {
+				icon.lightness(0f);
+				desc = Messages.get( APItem.class, "not_obtained" );
+			}
+			title = item.displayName();
+
+			String finalTitle = title;
+			String finalDesc = desc;
+			ScrollingGridPane.GridItem gridItem = new ScrollingGridPane.GridItem(icon) {
+				@Override
+				public boolean onClick(float x, float y) {
+					Image sprite = new Image(icon);
+					if (inside(x, y)) {
+						if (ShatteredPixelDungeon.scene() instanceof GameScene) {
+							GameScene.show(new WndJournalItem(sprite, finalTitle, finalDesc));
+						} else {
+							ShatteredPixelDungeon.scene().addToFront(new WndJournalItem(sprite, finalTitle, finalDesc));
+						}
+
+						return true;
+					}
+					return false;
+				}
+			};
+			if (!obtained) {
+				gridItem.hardLightBG(2f, 1f, 2f);
+			}
+			grid.addItem(gridItem);
+
+		}
 	}
 
 	//also includes item-like things such as enchantments, glyphs, curses.
