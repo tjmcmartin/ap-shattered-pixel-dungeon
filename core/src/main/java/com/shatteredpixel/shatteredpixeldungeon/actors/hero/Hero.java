@@ -834,9 +834,6 @@ public class Hero extends Char {
 		//calls to dungeon.observe will also update hero's local FOV.
 		fieldOfView = Dungeon.level.heroFOV;
 
-		//process queued AP Items
-		APManager.processPendingItems();
-
 		if (buff(Endure.EndureTracker.class) != null){
 			buff(Endure.EndureTracker.class).endEnduring();
 		}
@@ -924,6 +921,9 @@ public class Hero extends Char {
 				actResult = false;
 			}
 		}
+
+		//process queued AP Items
+		APManager.processPendingItems();
 		
 		if(hasTalent(Talent.BARKSKIN) && Dungeon.level.map[pos] == Terrain.FURROWED_GRASS){
 			Barkskin.conditionallyAppend(this, (lvl*pointsInTalent(Talent.BARKSKIN))/2, 1 );
