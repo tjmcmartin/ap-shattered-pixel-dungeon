@@ -178,6 +178,14 @@ public class APManager {
         APChat.i( "[AP] " + msg );
     }
 
+    public static void checkBoss(Class<? extends Mob> bossCls) {
+        String name = APItem.classToEnum( bossCls.getSimpleName() );
+        for (int i = 1; i <= totalBossRewards; i++) {
+            long location = APLocation.fromString(name + "_REWARD_"+i);
+            APManager.checkLocation(location);
+        }
+    }
+
     public static void checkLocation(long location) {
         checkLocation(location, false);
     }
@@ -520,6 +528,8 @@ public class APManager {
     private static final String WINS = "wins";
     private static final String REQUIRED_WINS = "required_wins";
 
+    private static final String CURRENT_INDEX = "current_index";
+
     private static final String WARRIOR_MAX_LEVEL = "warrior_max_level";
     private static final String MAGE_MAX_LEVEL = "mage_max_level";
     private static final String ROGUE_MAX_LEVEL = "rogue_max_level";
@@ -571,6 +581,8 @@ public class APManager {
         bundle.put(COMPLETED_CHECKS, locations);
         bundle.put(CHECKS_COUNT, checksCount);
         bundle.put(TOTAL_CHECKS, totalChecks);
+
+        bundle.put(CURRENT_INDEX, currentIndex);
 
         bundle.put(WINS, wins);
         bundle.put(REQUIRED_WINS, requiredWins);
@@ -717,6 +729,8 @@ public class APManager {
         }
         checksCount = bundle.getInt(CHECKS_COUNT);
         totalChecks = bundle.getInt(TOTAL_CHECKS);
+
+        currentIndex = bundle.getInt(CURRENT_INDEX);
 
         wins = bundle.getInt(WINS);
         requiredWins = bundle.getInt(REQUIRED_WINS);
