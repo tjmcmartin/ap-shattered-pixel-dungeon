@@ -334,6 +334,7 @@ public class ShopRoom extends SpecialRoom {
 		}
 
 		Item rare;
+		int lootItemsNeeded = Random.IntRange(APManager.min_shop_locations, APManager.max_shop_locations);
 		switch (Random.Int(10)){
 			case 0:
 				if (APManager.hasEquipmentType( Generator.Category.WAND )) {
@@ -353,13 +354,21 @@ public class ShopRoom extends SpecialRoom {
 					break;
 				}
 			default:
-				rare = (APManager.hasItem(APItem.ARCANE_STYLUS)) ? new Stylus() : new APLootItem(true);
+				if (APManager.hasItem(APItem.ARCANE_STYLUS)) {
+					rare = new Stylus();
+				} else {
+					rare = new APLootItem(true);
+					lootItemsNeeded--;
+				}
 		}
 		rare.cursed = false;
 		rare.cursedKnown = true;
 		itemsToSpawn.add( rare );
 
-		itemsToSpawn.add( new APLootItem(true) );
+		while (lootItemsNeeded > 0) {
+			itemsToSpawn.add( new APLootItem(true) );
+			lootItemsNeeded--;
+		}
 
 		//use a new generator here to prevent items in shop stock affecting levelgen RNG (e.g. sandbags)
 		//we can use a random long for the seed as it will be the same long every time
