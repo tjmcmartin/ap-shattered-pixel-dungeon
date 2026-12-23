@@ -241,6 +241,8 @@ public class Dungeon {
 	public static long seed;
 	public static long lastPlayed;
 
+	public static int apLootItemThisRegion;
+
 	//we initialize the seed separately so that things like interlevelscene can access it early
 	public static void initSeed(){
 		if (daily) {
@@ -331,6 +333,7 @@ public class Dungeon {
 		if (branch == 0) {
 			switch (depth) {
 				case 1:
+					apLootItemThisRegion = Random.IntRange(APManager.minLootLocations, APManager.maxLootLocations);
 				case 2:
 				case 3:
 				case 4:
@@ -340,6 +343,7 @@ public class Dungeon {
 					level = new SewerBossLevel();
 					break;
 				case 6:
+					apLootItemThisRegion = Random.IntRange(APManager.minLootLocations, APManager.maxLootLocations);
 				case 7:
 				case 8:
 				case 9:
@@ -349,6 +353,7 @@ public class Dungeon {
 					level = new PrisonBossLevel();
 					break;
 				case 11:
+					apLootItemThisRegion = Random.IntRange(APManager.minLootLocations, APManager.maxLootLocations);
 				case 12:
 				case 13:
 				case 14:
@@ -358,6 +363,7 @@ public class Dungeon {
 					level = new CavesBossLevel();
 					break;
 				case 16:
+					apLootItemThisRegion = Random.IntRange(APManager.minLootLocations, APManager.maxLootLocations);
 				case 17:
 				case 18:
 				case 19:
@@ -367,6 +373,7 @@ public class Dungeon {
 					level = new CityBossLevel();
 					break;
 				case 21:
+					apLootItemThisRegion = Random.IntRange(APManager.minLootLocations, APManager.maxLootLocations);
 				case 22:
 				case 23:
 				case 24:
@@ -593,7 +600,7 @@ public class Dungeon {
 
 	public static boolean apLootItemNeeded() {
 		//min-max items each floor set
-		int apItemLeftThisSet = Random.IntRange(APManager.min_loot_locations, APManager.max_loot_locations) - (LimitedDrops.AP_LOOT_ITEM.count - (depth / 5));
+		int apItemLeftThisSet = apLootItemThisRegion - (LimitedDrops.AP_LOOT_ITEM.count - (depth / 5));
 		if (apItemLeftThisSet <= 0 || APManager.noLootLocations(depth)) return false;
 
 		int floorThisSet = (depth % 5);
