@@ -839,7 +839,7 @@ public class Generator {
 		floorSet = (int)GameMath.gate(0, floorSet, floorSetTierProbs.length-1);
 
 		int tier = Random.chances(floorSetTierProbs[floorSet]);
-		while (forPlayer && tier > APManager.max_armor_tier) {
+		while (forPlayer && tier > APManager.maxArmorTier) {
 			tier--;
 			if (tier <= 0) {
 				return null;
@@ -883,7 +883,7 @@ public class Generator {
 		floorSet = (int)GameMath.gate(0, floorSet, floorSetTierProbs.length-1);
 
 		int tier = Random.chances(floorSetTierProbs[floorSet]);
-		while (forPlayer && tier > APManager.max_weapon_tier) {
+		while (forPlayer && tier > APManager.maxWeaponTier) {
 			tier--;
 			if (tier <= 0) {
 				return null;
@@ -924,7 +924,7 @@ public class Generator {
 		floorSet = (int)GameMath.gate(0, floorSet, floorSetTierProbs.length-1);
 		int tier = Random.chances(floorSetTierProbs[floorSet]);
 
-		while (tier > APManager.max_missile_tier) {
+		while (tier > APManager.maxMissileTier) {
 			tier--;
 			if (tier <= 0) {
 				return null;

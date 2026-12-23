@@ -693,7 +693,7 @@ public class AlchemyScene extends PixelScene {
 		Item result = null;
 		
 		if (recipe != null){
-			if (APManager.alchemy_level < recipe.alchemyLevel) {
+			if (APManager.alchemyLevel < recipe.alchemyLevel) {
 				return;
 			} else if (ingredients.get(0) instanceof TrinketCatalyst && !APManager.availableTrinkets.isEmpty()) {
 				ShatteredPixelDungeon.scene().addToFront( new WndMessage( Messages.get(AlchemyScene.class, "no_trinkets") ));

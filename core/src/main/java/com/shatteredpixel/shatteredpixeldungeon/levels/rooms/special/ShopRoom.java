@@ -233,25 +233,25 @@ public class ShopRoom extends SpecialRoom {
 		case 6: default:
 			w = (MeleeWeapon) Generator.random(Generator.wepTiers[1]);
 			m = (MissileWeapon) Generator.random(Generator.misTiers[1]);
-			itemsToSpawn.add( (APManager.max_armor_tier >= 1) ? new LeatherArmor().identify(false): new Gold().random());
+			itemsToSpawn.add( (APManager.maxArmorTier >= 1) ? new LeatherArmor().identify(false): new Gold().random());
 			break;
 			
 		case 11:
 			w = (MeleeWeapon) Generator.random(Generator.wepTiers[2]);
 			m = (MissileWeapon) Generator.random(Generator.misTiers[2]);
-			itemsToSpawn.add( (APManager.max_armor_tier >= 2) ? new MailArmor().identify(false) : new Gold().random());
+			itemsToSpawn.add( (APManager.maxArmorTier >= 2) ? new MailArmor().identify(false) : new Gold().random());
 			break;
 			
 		case 16:
 			w = (MeleeWeapon) Generator.random(Generator.wepTiers[3]);
 			m = (MissileWeapon) Generator.random(Generator.misTiers[3]);
-			itemsToSpawn.add( (APManager.max_armor_tier >=3) ? new ScaleArmor().identify(false) : new Gold().random());
+			itemsToSpawn.add( (APManager.maxArmorTier >=3) ? new ScaleArmor().identify(false) : new Gold().random());
 			break;
 
 		case 20: case 21:
 			w = (MeleeWeapon) Generator.random(Generator.wepTiers[4]);
 			m = (MissileWeapon) Generator.random(Generator.misTiers[4]);
-			itemsToSpawn.add( (APManager.max_armor_tier >= 4) ? new PlateArmor().identify(false) : new Gold().random());
+			itemsToSpawn.add( (APManager.maxArmorTier >= 4) ? new PlateArmor().identify(false) : new Gold().random());
 			itemsToSpawn.add( (APManager.hasItem(APItem.TORCHES)) ? new Torch() : new Gold().random() );
 			itemsToSpawn.add( (APManager.hasItem(APItem.TORCHES)) ? new Torch() : new Gold().random() );
 			itemsToSpawn.add( (APManager.hasItem(APItem.TORCHES)) ? new Torch() : new Gold().random() );
@@ -269,7 +269,7 @@ public class ShopRoom extends SpecialRoom {
 		m.identify(false);
 		itemsToSpawn.add(m);
 		
-		itemsToSpawn.add( (APManager.max_missile_tier >= 1) ? TippedDart.randomTipped(2) : new Gold().random() );
+		itemsToSpawn.add( (APManager.maxMissileTier >= 1) ? TippedDart.randomTipped(2) : new Gold().random() );
 
 		itemsToSpawn.add( new Alchemize().quantity(Random.IntRange(2, 3)));
 
@@ -334,7 +334,7 @@ public class ShopRoom extends SpecialRoom {
 		}
 
 		Item rare;
-		int lootItemsNeeded = Random.IntRange(APManager.min_shop_locations, APManager.max_shop_locations);
+		int lootItemsNeeded = Random.IntRange(APManager.minShopLocations, APManager.maxShopLocations);
 		switch (Random.Int(10)){
 			case 0:
 				if (APManager.hasEquipmentType( Generator.Category.WAND )) {

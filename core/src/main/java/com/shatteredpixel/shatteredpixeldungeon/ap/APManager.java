@@ -48,22 +48,22 @@ public class APManager {
     public static int wins;
     public static int requiredWins;
 
-    public static int min_shop_locations;
-    public static int max_shop_locations;
-    public static int min_loot_locations;
-    public static int max_loot_locations;
-    public static int total_boss_rewards;
+    public static int minShopLocations;
+    public static int maxShopLocations;
+    public static int minLootLocations;
+    public static int maxLootLocations;
+    public static int totalBossRewards;
 
-    public static int warrior_max_level = 1;
-    public static int mage_max_level = 1;
-    public static int rogue_max_level = 1;
-    public static int huntress_max_level = 1;
-    public static int duelist_max_level = 1;
-    public static int cleric_max_level = 1;
-    public static int max_weapon_tier = 0;
-    public static int max_armor_tier = 0;
-    public static int max_missile_tier = 0;
-    public static int alchemy_level = 0;
+    public static int warriorMaxLevel = 1;
+    public static int mageMaxLevel = 1;
+    public static int rogueMaxLevel = 1;
+    public static int huntressMaxLevel = 1;
+    public static int duelistMaxLevel = 1;
+    public static int clericMaxLevel = 1;
+    public static int maxWeaponTier = 0;
+    public static int maxArmorTier = 0;
+    public static int maxMissileTier = 0;
+    public static int alchemyLevel = 0;
     public static EnumSet<APItem> availableTrinkets = EnumSet.noneOf(APItem.class);
     public static EnumMap<Subcategory, EnumSet<APItem>> availableItems = new EnumMap<>(Subcategory.class);
     public static EnumMap<Subcategory, EnumSet<APItem>> availableSubclasses = new EnumMap<>(Subcategory.class);
@@ -85,23 +85,24 @@ public class APManager {
 
         wins = 0;
 
-        min_shop_locations = ((Number) data.get("min_items_per_shop") ).intValue();
-        max_shop_locations = ((Number) data.get("max_items_per_shop") ).intValue();
-        min_loot_locations = ((Number) data.get("min_items_per_region") ).intValue();
-        max_loot_locations = ((Number) data.get("max_items_per_region") ).intValue();
 
-        total_boss_rewards = ((Number) data.get("boss_reward_location_number") ).intValue();
+        minShopLocations = ((Number) data.get("min_items_per_shop") ).intValue();
+        maxShopLocations = ((Number) data.get("max_items_per_shop") ).intValue();
+        minLootLocations = ((Number) data.get("min_items_per_region") ).intValue();
+        maxLootLocations = ((Number) data.get("max_items_per_region") ).intValue();
 
-        warrior_max_level = 1;
-        mage_max_level = 1;
-        rogue_max_level = 1;
-        huntress_max_level = 1;
-        duelist_max_level = 1;
-        cleric_max_level = 1;
-        max_weapon_tier = 0;
-        max_armor_tier = 0;
-        max_missile_tier = 0;
-        alchemy_level = 0;
+        totalBossRewards = ((Number) data.get("boss_reward_location_number") ).intValue();
+
+        warriorMaxLevel = 1;
+        mageMaxLevel = 1;
+        rogueMaxLevel = 1;
+        huntressMaxLevel = 1;
+        duelistMaxLevel = 1;
+        clericMaxLevel = 1;
+        maxWeaponTier = 0;
+        maxArmorTier = 0;
+        maxMissileTier = 0;
+        alchemyLevel = 0;
 
         availableItems.clear();
         for (Subcategory cat : Subcategory.values()) {
@@ -272,13 +273,13 @@ public class APManager {
                 case WEAPONRY:
                     switch (item.id) {
                         case 0:
-                            max_weapon_tier++;
+                            maxWeaponTier++;
                             break;
                         case 1:
-                            max_armor_tier++;
+                            maxArmorTier++;
                             break;
                         case 2:
-                            max_missile_tier++;
+                            maxMissileTier++;
                             break;
                     }
                     break;
@@ -298,28 +299,28 @@ public class APManager {
                     break;
                 case ACTION:
                     if (item.id == 1) {
-                        alchemy_level++;
+                        alchemyLevel++;
                     }
                     break;
                 case LEVEL:
                     switch (item.getSubcategory()) {
                         case WARRIOR:
-                            warrior_max_level++;
+                            warriorMaxLevel++;
                             break;
                         case MAGE:
-                            mage_max_level++;
+                            mageMaxLevel++;
                             break;
                         case ROGUE:
-                            rogue_max_level++;
+                            rogueMaxLevel++;
                             break;
                         case HUNTRESS:
-                            huntress_max_level++;
+                            huntressMaxLevel++;
                             break;
                         case DUELIST:
-                            duelist_max_level++;
+                            duelistMaxLevel++;
                             break;
                         case CLERIC:
-                            cleric_max_level++;
+                            clericMaxLevel++;
                             break;
                     }
                     Dungeon.hero.earnExp(0, APManager.class);
@@ -429,17 +430,17 @@ public class APManager {
         }
         switch (subCat) {
             case WARRIOR:
-                return warrior_max_level;
+                return warriorMaxLevel;
             case MAGE:
-                return mage_max_level;
+                return mageMaxLevel;
             case ROGUE:
-                return rogue_max_level;
+                return rogueMaxLevel;
             case HUNTRESS:
-                return huntress_max_level;
+                return huntressMaxLevel;
             case DUELIST:
-                return duelist_max_level;
+                return duelistMaxLevel;
             case CLERIC:
-                return cleric_max_level;
+                return clericMaxLevel;
             default:
                 return 30;
         }
@@ -496,7 +497,7 @@ public class APManager {
                 return id < MAX_FLOORS;
             case BOSS_KILLS:
                 int localID = id % 100;
-                return localID < total_boss_rewards;
+                return localID < totalBossRewards;
             case ROOM_ITEMS:
                 return id < 15;
             default:
