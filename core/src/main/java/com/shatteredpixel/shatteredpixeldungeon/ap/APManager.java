@@ -448,7 +448,10 @@ public class APManager {
     public static long getNextShopLocation(int depth) {
         var shopType = APLocation.ShopLocationType.byDepth(depth);
         List<Long> locations = shopLocations.get( shopType );
-        long location = locations.remove(locations.size()-1);
+        long location;
+        do {
+            location = locations.remove(locations.size() - 1);
+        } while (!isUnchecked(location));
         spawnedShopLocations.get( shopType ).add(location);
         return location;
     }
@@ -456,7 +459,10 @@ public class APManager {
     public static long getNextLootLocation(int depth) {
         var locType = APLocation.LootLocationType.byDepth(depth);
         List<Long> locations = lootLocations.get( locType );
-        long location = locations.remove(locations.size()-1);
+        long location;
+        do {
+            location = locations.remove(locations.size() - 1);
+        } while (!isUnchecked(location));
         spawnedLootLocations.get( locType ).add(location);
         return location;
     }
