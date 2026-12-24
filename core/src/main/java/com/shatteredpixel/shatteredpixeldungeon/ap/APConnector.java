@@ -41,6 +41,11 @@ public class APConnector {
         }
     }
 
+    public static void disconnect() {
+        client.disconnect();
+        client = new SPDClient();
+    }
+
     public static SPDClient getClient() {
         return client;
     }
@@ -137,7 +142,7 @@ public class APConnector {
     }
 
     public static void receiveItem(Long itemID) {
-        APItem item = APItem.fromId( itemID.intValue() );
+        APItem item = APItem.fromId( itemID );
         System.out.println("id="+itemID+", item:"+item);
         APManager.receiveItem(item);
     }

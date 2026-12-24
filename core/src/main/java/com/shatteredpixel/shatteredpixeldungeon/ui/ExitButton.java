@@ -22,10 +22,14 @@
 package com.shatteredpixel.shatteredpixeldungeon.ui;
 
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.ap.APConnector;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.TitleScene;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndGame;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndKeyBindings;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
 import com.watabou.input.GameAction;
 import com.watabou.noosa.Game;
 import com.watabou.utils.DeviceCompat;
@@ -43,7 +47,22 @@ public class ExitButton extends IconButton {
 	protected void onClick() {
 		if (Game.scene() instanceof TitleScene) {
 			Game.instance.finish();
-		} else {
+		} else if (Game.scene() instanceof HeroSelectScene) {
+			Game.scene().addToFront(new WndOptions( Icons.get(Icons.WARNING),
+					Messages.get(WndGame.class, "disconnect_warn_title"),
+					Messages.get(WndGame.class, "disconnect_warn_body"),
+					Messages.get(WndGame.class, "disconnect_warn_yes"),
+					Messages.get(WndGame.class, "disconnect_warn_no")) {
+				@Override
+				protected void onSelect(int index) {
+					if (index == 0) {
+						APConnector.disconnect();
+						ShatteredPixelDungeon.switchScene(TitleScene.class);
+					}
+				}
+			} );
+		}
+		else {
 			ShatteredPixelDungeon.switchNoFade( TitleScene.class );
 		}
 	}

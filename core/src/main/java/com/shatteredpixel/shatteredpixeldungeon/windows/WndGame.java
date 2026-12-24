@@ -25,6 +25,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
 import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.ap.APConnector;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene;
@@ -87,18 +88,18 @@ public class WndGame extends Window {
 			curBtn.icon(Icons.get(Icons.ENTER));
 			curBtn.textColor(Window.TITLE_COLOR);
 			
-			addButton( curBtn = new RedButton( Messages.get(this, "rankings") ) {
-				@Override
-				protected void onClick() {
-					InterlevelScene.mode = InterlevelScene.Mode.DESCEND;
-					Game.switchScene( RankingsScene.class );
-				}
-			} );
-			curBtn.icon(Icons.get(Icons.RANKINGS));
+//			addButton( curBtn = new RedButton( Messages.get(this, "rankings") ) {
+//				@Override
+//				protected void onClick() {
+//					InterlevelScene.mode = InterlevelScene.Mode.DESCEND;
+//					Game.switchScene( RankingsScene.class );
+//				}
+//			} );
+//			curBtn.icon(Icons.get(Icons.RANKINGS));
 		}
 
 		// Main menu
-		addButton(curBtn = new RedButton(Messages.get(this, "menu")) {
+		addButton(curBtn = new RedButton(Messages.get(this, "disconnect")) {
 			@Override
 			protected void onClick() {
 				try {
@@ -106,10 +107,22 @@ public class WndGame extends Window {
 				} catch (IOException e) {
 					ShatteredPixelDungeon.reportException(e);
 				}
-				Game.switchScene(TitleScene.class);
+				GameScene.show( new WndOptions( Icons.get(Icons.WARNING),
+						Messages.get(WndGame.class, "disconnect_warn_title"),
+						Messages.get(WndGame.class, "disconnect_warn_body"),
+						Messages.get(WndGame.class, "disconnect_warn_yes"),
+						Messages.get(WndGame.class, "disconnect_warn_no")) {
+					@Override
+					protected void onSelect(int index) {
+						if (index == 0) {
+							APConnector.disconnect();
+							ShatteredPixelDungeon.switchScene(TitleScene.class);
+						}
+					}
+				} );
 			}
 		});
-		curBtn.icon(Icons.get(Icons.DISPLAY));
+		curBtn.icon(Icons.get(Icons.CLOSE));
 		if (SPDSettings.intro()) curBtn.enable(false);
 
 		resize( WIDTH, pos );
